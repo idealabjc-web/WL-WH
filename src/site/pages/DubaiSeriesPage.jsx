@@ -794,6 +794,7 @@ export default function DubaiSeriesPage({ onAdminClick }) {
             </section>
 
             {/* ─── CONFERENCE MEDIA GALLERY (UPLOADED BY STAFF) ─── */}
+            <div id="gallery" />
             <section id="conference-gallery" className="sc-section" style={{ background: "rgba(11, 16, 48, 0.45)" }}>
                 <div className="sc-container">
                     <div style={{ textAlign: "center", marginBottom: "36px" }} className="sc-reveal">

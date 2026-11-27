@@ -65,20 +65,40 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
         e.preventDefault();
         setMobileOpen(false);
         const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-        if (currentPath === "/dubai-series") {
-            const el = document.getElementById("conference-gallery");
-            if (el) {
-                el.scrollIntoView({ behavior: "smooth", block: "start" });
-                window.history.pushState({}, "", "/dubai-series#conference-gallery");
-                return;
+        if (activeSeries) {
+            const targetPath = `/${activeSeries}`;
+            if (currentPath === targetPath) {
+                const el = document.getElementById("gallery") || document.getElementById("conference-gallery");
+                if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    window.history.pushState({}, "", `${targetPath}#gallery`);
+                    return;
+                }
             }
-        }
-        if (!activeSeries) {
-            navigate("/gallery");
+            navigate(`${targetPath}#gallery`);
             return;
         }
-        // Always open the dedicated gallery page for any series
-        navigate(`/gallery?series=${encodeURIComponent(activeSeries)}`);
+        navigate("/gallery");
+    };
+
+    const handleTestimonialsNav = (e) => {
+        e.preventDefault();
+        setMobileOpen(false);
+        const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+        if (activeSeries) {
+            const targetPath = `/${activeSeries}`;
+            if (currentPath === targetPath) {
+                const el = document.getElementById("testimonials");
+                if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    window.history.pushState({}, "", `${targetPath}#testimonials`);
+                    return;
+                }
+            }
+            navigate(`${targetPath}#testimonials`);
+            return;
+        }
+        navigate("/testimonials");
     };
 
     const handlePartnersNav = (e) => {
@@ -186,20 +206,20 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                             )}
 
                             <a
-                                href={!activeSeries ? "/gallery" : `/gallery?series=${activeSeries}`}
+                                href={!activeSeries ? "/gallery" : `/${activeSeries}#gallery`}
                                 className={`sc-nav-link ${activePage === "gallery" ? "is-active" : ""}`}
                                 onClick={handleGalleryNav}
                             >
                                 Gallery
                             </a>
 
-                            <Link
-                                to="/testimonials"
-                                className="sc-nav-link"
-                                onClick={() => setMobileOpen(false)}
+                            <a
+                                href={!activeSeries ? "/testimonials" : `/${activeSeries}#testimonials`}
+                                className={`sc-nav-link ${activePage === "testimonials" ? "is-active" : ""}`}
+                                onClick={handleTestimonialsNav}
                             >
                                 Testimonials
-                            </Link>
+                            </a>
                         </nav>
 
                         {/* Right Action: Aeroplane Animation */}
@@ -257,9 +277,13 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                     <Link to="/paris-series#tracks" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
                         Paris Summit Tracks & Focus
                     </Link>
-                    <Link to="/testimonials" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
+                    <a
+                        href={!activeSeries ? "/testimonials" : `/${activeSeries}#testimonials`}
+                        className="sc-nav-link"
+                        onClick={handleTestimonialsNav}
+                    >
                         Speaker Testimonials & Reviews
-                    </Link>
+                    </a>
                     <Link to="/dubai-series#event-details" className="sc-nav-link" onClick={handleSectionNav("event-details")}>
                         Event Details & What's Provided
                     </Link>
@@ -282,12 +306,13 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                     >
                         Agenda
                     </Link>
-                    <Link to="/dubai-series#conference-gallery" className="sc-nav-link" onClick={handleSectionNav("conference-gallery")}>
-                        Conference Gallery
-                    </Link>
-                    <Link to="/dubai-series#gallery" className="sc-nav-link" onClick={handleSectionNav("gallery")}>
-                        Experience Gallery
-                    </Link>
+                    <a
+                        href={!activeSeries ? "/gallery" : `/${activeSeries}#gallery`}
+                        className="sc-nav-link"
+                        onClick={handleGalleryNav}
+                    >
+                        Gallery
+                    </a>
                     <a href="#partners" className="sc-nav-link" onClick={handlePartnersNav}>
                         Supporting Partners
                     </a>

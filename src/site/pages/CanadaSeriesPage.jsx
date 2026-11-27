@@ -7,6 +7,7 @@ import HeroCinemaSlideshow from "../components/HeroCinemaSlideshow";
 import { CanadaEntryIntro, AuroraMapleHeroCanvas } from "../components/CanadaVibesAnimation";
 import SeriesAbstractModal from "../components/SeriesAbstractModal";
 import SeriesSpeakersDirectory from "../components/SeriesSpeakersDirectory";
+import DubaiTestimonialsSection from "../components/DubaiTestimonialsSection";
 import { VaporCountdown } from "@/components/ui/countdown-vapor-digits";
 import { CANADA_EVENT } from "../seriesData";
 import {
@@ -150,6 +151,29 @@ export default function CanadaSeriesPage({ onAdminClick }) {
     useEffect(() => {
         const id = setInterval(() => setTorontoClock(getTorontoTime()), 30_000);
         return () => clearInterval(id);
+    }, []);
+
+    useEffect(() => {
+        const scrollToHash = () => {
+            const hash = window.location.hash;
+            if (hash) {
+                const targetId = hash.startsWith("#") ? hash.slice(1) : hash;
+                const attemptScroll = (attemptsLeft = 12) => {
+                    const el = document.getElementById(targetId);
+                    if (el) {
+                        el.scrollIntoView({ behavior: "smooth", block: "start" });
+                        return;
+                    }
+                    if (attemptsLeft > 0) {
+                        setTimeout(() => attemptScroll(attemptsLeft - 1), 60);
+                    }
+                };
+                attemptScroll();
+            }
+        };
+        scrollToHash();
+        window.addEventListener("hashchange", scrollToHash);
+        return () => window.removeEventListener("hashchange", scrollToHash);
     }, []);
 
     useEffect(() => {
@@ -686,6 +710,14 @@ export default function CanadaSeriesPage({ onAdminClick }) {
                     </div>
                 </div>
             </section>
+
+            {/* ─── VOICES & TESTIMONIALS ────────────────────── */}
+            <DubaiTestimonialsSection
+                id="testimonials"
+                eyebrow="VOICES OF EXCELLENCE · SUMMIT TESTIMONIALS"
+                title={<>Speaker <span className="sc-aurora-text">Testimonials</span> &amp; Reviews</>}
+                subtitle="Discover genuine reflections, endorsements, and experiences shared by keynote speakers, chairs, and international delegates across the Speaker Chapters series."
+            />
 
             {lightboxImage && (
                 <div className="sc-lightbox" onClick={() => setLightboxImage(null)}>

@@ -6,6 +6,7 @@ import FrenchFlagAnimation from "../components/FrenchFlagAnimation";
 import HeroCinemaSlideshow from "../components/HeroCinemaSlideshow";
 import ParisFlightLandingIntro from "../components/ParisFlightLandingIntro";
 import ScrollFlyIn from "../components/ScrollFlyIn";
+import DubaiTestimonialsSection from "../components/DubaiTestimonialsSection";
 import { VaporCountdown } from "@/components/ui/countdown-vapor-digits";
 import { PARIS_EVENT, PARIS_KEYNOTE_FACULTY, BRAND } from "../seriesData";
 import { getCountryFlagUrl } from "../../utils/countryFlags";
@@ -1026,6 +1027,14 @@ export default function ParisSeriesPage({ onAdminClick }) {
                     </div>
                 </div>
             </section>
+
+            {/* ─── VOICES & TESTIMONIALS ────────────────────── */}
+            <DubaiTestimonialsSection
+                id="testimonials"
+                eyebrow="VOICES OF EXCELLENCE · SUMMIT TESTIMONIALS"
+                title={<>Speaker <span className="sc-blue-text">Testimonials</span> &amp; Reviews</>}
+                subtitle="Discover genuine reflections, endorsements, and experiences shared by keynote speakers, chairs, and international delegates across the Speaker Chapters series."
+            />
 
             {/* Lightbox Modal */}
             {lightboxImage && (
