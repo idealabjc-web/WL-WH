@@ -52,7 +52,7 @@ const getCategoryObj = (catId) => {
 };
 
 const UPLOAD_CATEGORIES = CATEGORIES.filter((c) => c.id !== "all");
-const MAX_UPLOAD_FILES = 3;
+const MAX_UPLOAD_FILES = 5;
 
 export default function GalleryPage({ currentEvent = { slug: "dubai", name: "Dubai" }, userEmail = "", toast }) {
   const [items, setItems] = useState([]);
@@ -183,7 +183,7 @@ export default function GalleryPage({ currentEvent = { slug: "dubai", name: "Dub
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  // Perform Upload (max 3 files per batch, no concurrent multiple uploads)
+  // Perform Upload (max 5 files per batch, no concurrent multiple uploads)
   const handleBatchUpload = async () => {
     if (isUploading) return;
     if (!selectedFiles.length) {
@@ -650,7 +650,7 @@ export default function GalleryPage({ currentEvent = { slug: "dubai", name: "Dub
                 </div>
               </div>
 
-              {/* Step 3: File Selector Dropzone (Max 3 files at once) */}
+              {/* Step 3: File Selector Dropzone (Max 5 files at once) */}
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
