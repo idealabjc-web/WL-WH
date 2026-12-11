@@ -4,7 +4,6 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import DubaiFlagAnimation from "../components/DubaiFlagAnimation";
 import { VaporCountdown } from "@/components/ui/countdown-vapor-digits";
-import DubaiTestimonialsSection from "../components/DubaiTestimonialsSection";
 import SpeakerFolderGallery from "../components/SpeakerFolderGallery";
 import { DUBAI_EVENT, BRAND } from "../seriesData";
 import { fetchPublicSpeakers, speakerSlug } from "../publicApi";
@@ -103,16 +102,39 @@ export default function DubaiSeriesPage({ onAdminClick }) {
         };
     }, []);
 
-    // Load conference gallery media from Supabase
+    // Load conference gallery media from Supabase with fallback
     const loadConferenceGallery = () => {
         setLoadingGallery(true);
         return fetchGalleryItems("dubai")
             .then((res) => {
-                if (res.success) {
-                    setGalleryItems(res.data || []);
+                if (res.success && res.data && res.data.length > 0) {
+                    setGalleryItems(res.data);
+                } else {
+                    const fallbackItems = (DUBAI_EVENT.gallery || []).map((g, i) => ({
+                        id: `dubai-fallback-${i}`,
+                        url: g.src,
+                        caption: g.title,
+                        filename: g.title,
+                        media_type: "photo",
+                        event_slug: "dubai",
+                        category: "highlights"
+                    }));
+                    setGalleryItems(fallbackItems);
                 }
             })
-            .catch((err) => console.error("Failed to load conference gallery:", err))
+            .catch((err) => {
+                console.error("Failed to load conference gallery:", err);
+                const fallbackItems = (DUBAI_EVENT.gallery || []).map((g, i) => ({
+                    id: `dubai-fallback-${i}`,
+                    url: g.src,
+                    caption: g.title,
+                    filename: g.title,
+                    media_type: "photo",
+                    event_slug: "dubai",
+                    category: "highlights"
+                }));
+                setGalleryItems(fallbackItems);
+            })
             .finally(() => {
                 setLoadingGallery(false);
             });
@@ -120,6 +142,9 @@ export default function DubaiSeriesPage({ onAdminClick }) {
 
     useEffect(() => {
         loadConferenceGallery();
+        if (!window.location.hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
     }, []);
 
     // Smooth scroll to anchor section if hash present in URL (e.g. #speakers)
@@ -139,6 +164,8 @@ export default function DubaiSeriesPage({ onAdminClick }) {
                     }
                 };
                 attemptScroll();
+            } else {
+                window.scrollTo({ top: 0, left: 0, behavior: "instant" });
             }
         };
 
@@ -535,9 +562,6 @@ export default function DubaiSeriesPage({ onAdminClick }) {
                 </div>
             </section>
 
-            {/* ─── VOICES FROM DUBAI SERIES 2026 TESTIMONIALS ──── */}
-            <DubaiTestimonialsSection />
-
             {/* ─── ABOUT THE EVENT ─────────────────────────────── */}
             <section id="event-details" className="sc-section">
                 <div className="sc-container">
@@ -797,7 +821,7 @@ export default function DubaiSeriesPage({ onAdminClick }) {
             <div id="gallery" />
             <section id="conference-gallery" className="sc-section" style={{ background: "rgba(11, 16, 48, 0.45)" }}>
                 <div className="sc-container">
-                    <div style={{ textAlign: "center", marginBottom: "36px" }} className="sc-reveal">
+                    <div style={{ textAlign: "center", marginBottom: "36px" }}>
                         <span className="sc-eyebrow">CONFERENCE HIGHLIGHTS & SPEAKERS ALBUMS</span>
                         <h2 className="sc-section-title sc-display">
                             Dubai Series <span className="sc-gold-text">Conference Gallery</span>
@@ -816,9 +840,9 @@ export default function DubaiSeriesPage({ onAdminClick }) {
                 </div>
             </section>
 
-            <section id="gallery" className="sc-section" style={{ background: "rgba(11, 16, 48, 0.25)" }}>
+            <section className="sc-section" style={{ background: "rgba(11, 16, 48, 0.25)" }}>
                 <div className="sc-container">
-                    <div style={{ textAlign: "center", marginBottom: "40px" }} className="sc-reveal">
+                    <div style={{ textAlign: "center", marginBottom: "40px" }}>
                         <span className="sc-eyebrow">ICONIC DESTINATIONS</span>
                         <h2 className="sc-section-title sc-display">
                             Experience the Wonders of <span className="sc-gold-text">Dubai</span>
@@ -829,7 +853,7 @@ export default function DubaiSeriesPage({ onAdminClick }) {
                         </p>
                     </div>
 
-                    <div className="sc-gallery sc-reveal">
+                    <div className="sc-gallery">
                         {DUBAI_EVENT.gallery.map((img, idx) => (
                             <figure key={idx} onClick={() => setLightboxImage(img)}>
                                 <img src={img.src} alt={img.title} loading="lazy" />

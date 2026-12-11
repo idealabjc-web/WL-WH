@@ -1,4 +1,4 @@
-const CACHE_NAME = "speaker-portal-v1";
+const CACHE_NAME = "speaker-portal-v2";
 const STATIC_ASSETS = [
     "/",
     "/index.html",

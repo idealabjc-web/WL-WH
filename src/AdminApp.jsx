@@ -149,6 +149,13 @@ export default function AdminApp() {
         checkMagicLink();
     }, []);
 
+    // Ensure window scrolls to top on route navigation if no hash is present
+    useEffect(() => {
+        if (!window.location.hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+    }, [rawPath]);
+
     const handleLogin = (sessionData) => {
         setSession(sessionData);
         setAdminModalOpen(false);
@@ -364,7 +371,7 @@ export default function AdminApp() {
     if (path === "/gallery") {
         return <HomeGalleryPage onAdminClick={() => navigate("/admin/dubai")} />;
     }
-    if (path === "/testimonials") {
+    if (path === "/speaker-wall" || path === "/testimonials") {
         return <TestimonialsPage onAdminClick={() => navigate("/admin/dubai")} />;
     }
     if (path === "/dubai-series") {

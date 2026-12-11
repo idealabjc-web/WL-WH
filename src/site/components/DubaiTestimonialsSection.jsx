@@ -66,13 +66,7 @@ export const DEMO_DUBAI_TESTIMONIALS = [
     }
 ];
 
-export default function DubaiTestimonialsSection({
-    testimonials = DEMO_DUBAI_TESTIMONIALS,
-    eyebrow = "VERIFIED SUMMIT REFLECTIONS · DUBAI 2026",
-    title = null,
-    subtitle = "Genuine testimonials, feedback cards, and reflections collected on-site directly from keynote speakers, session chairs, and global delegates at Le Méridien Dubai.",
-    id = "testimonials"
-}) {
+export default function DubaiTestimonialsSection({ testimonials = DEMO_DUBAI_TESTIMONIALS, title = "Voices from Dubai Series 2026" }) {
     const [activeIndex, setActiveIndex] = useState(null);
 
     // Keyboard support for Lightbox
@@ -90,7 +84,7 @@ export default function DubaiTestimonialsSection({
     const activeItem = activeIndex !== null ? testimonials[activeIndex] : null;
 
     return (
-        <section id={id} className="sc-section" style={{ position: "relative", overflow: "hidden" }}>
+        <section className="sc-section" style={{ position: "relative", overflow: "hidden" }}>
             {/* Ambient luxury glow background */}
             <div
                 style={{
@@ -127,19 +121,17 @@ export default function DubaiTestimonialsSection({
                         }}
                     >
                         <Quote size={13} />
-                        <span>{eyebrow}</span>
+                        <span>VERIFIED SUMMIT REFLECTIONS · DUBAI 2026</span>
                     </div>
 
                     <h2 className="sc-section-title sc-display" style={{ margin: "0 auto 12px" }}>
-                        {title || (
-                            <>
-                                Voices from <span className="sc-gold-text">Dubai Series</span> Experiences
-                            </>
-                        )}
+                        {title.split("Dubai")[0]}
+                        <span className="sc-gold-text">Dubai Series</span>
+                        {title.split("Dubai")[1] || " Experiences"}
                     </h2>
 
                     <p className="sc-section-lead" style={{ margin: "0 auto", maxWidth: "680px" }}>
-                        {subtitle}
+                        Genuine testimonials, feedback cards, and reflections collected on-site directly from keynote speakers, session chairs, and global delegates at Le Méridien Dubai.
                     </p>
                 </div>
 

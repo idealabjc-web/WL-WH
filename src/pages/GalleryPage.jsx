@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import {
   Image,
   Video,
@@ -830,11 +831,13 @@ export default function GalleryPage({ currentEvent = { slug: "dubai", name: "Dub
       {/* =========================================================================
           FULLSCREEN LIGHTBOX VIEWER
           ========================================================================= */}
-      {previewIndex !== null && currentPreviewItem && (
-        <div
-          className="fixed inset-0 z-50 bg-black/95 flex flex-col justify-between backdrop-blur-md animate-in fade-in duration-150"
-          onClick={() => setPreviewIndex(null)}
-        >
+      {previewIndex !== null &&
+        currentPreviewItem &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-black/90 flex flex-col justify-between backdrop-blur-md animate-in fade-in duration-150"
+            onClick={() => setPreviewIndex(null)}
+          >
           {/* Top Bar */}
           <div
             className="flex items-center justify-between p-4 bg-gradient-to-b from-black/80 to-transparent"
@@ -937,7 +940,8 @@ export default function GalleryPage({ currentEvent = { slug: "dubai", name: "Dub
               Item {previewIndex + 1} of {filteredItems.length}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

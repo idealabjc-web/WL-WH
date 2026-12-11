@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useMemo } from "react";
 import { Link } from "../router";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { SERIES, PARTNERS, BRAND } from "../seriesData";
+import { getFrontendTestimonials, getUniqueWallSpeakers } from "../testimonialsData";
 import {
     ArrowRight,
     Sparkles,
@@ -41,6 +42,8 @@ export default function HomePage({ onAdminClick }) {
 
     const dubai = SERIES.find((s) => s.slug === "dubai-series");
     const otherSeries = SERIES.filter((s) => s.slug !== "dubai-series");
+    const wallPreview = useMemo(() => getFrontendTestimonials(), []);
+    const wallSpeakersCount = useMemo(() => getUniqueWallSpeakers(wallPreview).length, [wallPreview]);
 
     return (
         <div ref={pageRef} className="sc-site sc-page">
@@ -364,6 +367,146 @@ export default function HomePage({ onAdminClick }) {
                     </div>
                 </div>
             </section>
+
+            {/* ─── THE SPEAKER WALL SPOTLIGHT SHOWCASE ──────────── */}
+            {wallPreview.length > 0 && (
+                <section
+                    className="sc-section"
+                    style={{
+                        paddingTop: "40px",
+                        background:
+                            "radial-gradient(ellipse 75% 55% at 50% 50%, rgba(226, 184, 92, 0.09) 0%, transparent 72%)",
+                    }}
+                >
+                    <div className="sc-container">
+                        <div
+                            className="sc-reveal"
+                            style={{
+                                display: "flex",
+                                flexWrap: "wrap",
+                                alignItems: "flex-end",
+                                justifyContent: "space-between",
+                                gap: "24px",
+                                marginBottom: "38px",
+                            }}
+                        >
+                            <div>
+                                <span className="sc-eyebrow">GLOBAL VOICES OF EXCELLENCE</span>
+                                <h2 className="sc-section-title sc-display" style={{ marginBottom: "10px" }}>
+                                    The <span className="sc-gold-text">Speaker Wall</span>
+                                </h2>
+                                <p className="sc-section-lead" style={{ margin: 0 }}>
+                                    Authentic reflections, keynote announcements, and summit stories shared by{" "}
+                                    <strong style={{ color: "#fff" }}>{wallSpeakersCount}+ global speakers</strong> across Speaker Chapters.
+                                </p>
+                            </div>
+
+                            <Link to="/speaker-wall" className="sc-btn sc-btn-gold">
+                                <Sparkles size={16} />
+                                <span>Explore Speaker Wall ({wallPreview.length})</span>
+                                <ArrowRight size={16} className="sc-arrow" />
+                            </Link>
+                        </div>
+
+                        {/* Gliding Luxury Preview Strip */}
+                        <div className="sc-wall-marquee-wrap sc-reveal">
+                            <div className="sc-wall-marquee-track" style={{ animationDuration: "55s" }}>
+                                {wallPreview.slice(0, 12).concat(wallPreview.slice(0, 12)).map((item, idx) => (
+                                    <Link
+                                        key={`${item.id}-${idx}`}
+                                        to="/speaker-wall"
+                                        className="sc-wall-card"
+                                        style={{
+                                            width: "290px",
+                                            flexShrink: 0,
+                                            display: "flex",
+                                            flexDirection: "column",
+                                        }}
+                                    >
+                                        <div className="sc-wall-card-crest" />
+                                        <div
+                                            style={{
+                                                padding: "12px 14px 10px",
+                                                display: "flex",
+                                                alignItems: "center",
+                                                gap: "10px",
+                                            }}
+                                        >
+                                            <div className="sc-wall-avatar" style={{ width: "34px", height: "34px" }}>
+                                                <div className="sc-wall-avatar-inner" style={{ fontSize: "12px" }}>
+                                                    <span>{item.initials}</span>
+                                                </div>
+                                            </div>
+                                            <div style={{ minWidth: 0, flex: 1 }}>
+                                                <div
+                                                    style={{
+                                                        fontSize: "13.5px",
+                                                        fontWeight: 700,
+                                                        color: "#fff",
+                                                        whiteSpace: "nowrap",
+                                                        overflow: "hidden",
+                                                        textOverflow: "ellipsis",
+                                                    }}
+                                                >
+                                                    {item.speakerName}
+                                                </div>
+                                                <div style={{ fontSize: "11px", color: "var(--sc-gold)" }}>
+                                                    ✦ Verified Spotlight
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            style={{
+                                                height: "240px",
+                                                margin: "0 10px 10px",
+                                                borderRadius: "12px",
+                                                overflow: "hidden",
+                                                background: "#fff",
+                                                position: "relative",
+                                            }}
+                                        >
+                                            <img
+                                                src={item.image}
+                                                alt={item.speakerName}
+                                                loading="lazy"
+                                                style={{
+                                                    width: "100%",
+                                                    height: "100%",
+                                                    objectFit: "cover",
+                                                    objectPosition: "top center",
+                                                }}
+                                            />
+                                            <div
+                                                style={{
+                                                    position: "absolute",
+                                                    inset: "auto 0 0 0",
+                                                    height: "54px",
+                                                    background:
+                                                        "linear-gradient(to top, rgba(6, 9, 26, 0.85), transparent)",
+                                                    display: "flex",
+                                                    alignItems: "flex-end",
+                                                    justifyContent: "flex-end",
+                                                    padding: "8px 10px",
+                                                }}
+                                            >
+                                                <span
+                                                    style={{
+                                                        fontSize: "10.5px",
+                                                        fontWeight: 700,
+                                                        color: "#f9e3a8",
+                                                    }}
+                                                >
+                                                    Read on Wall →
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* ─── LIVE STATS ──────────────────────────────────── */}
             <section className="sc-section" style={{ paddingTop: 0 }}>

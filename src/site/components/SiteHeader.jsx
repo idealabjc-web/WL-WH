@@ -65,40 +65,20 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
         e.preventDefault();
         setMobileOpen(false);
         const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-        if (activeSeries) {
-            const targetPath = `/${activeSeries}`;
-            if (currentPath === targetPath) {
-                const el = document.getElementById("gallery") || document.getElementById("conference-gallery");
-                if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
-                    window.history.pushState({}, "", `${targetPath}#gallery`);
-                    return;
-                }
+        if (currentPath === "/dubai-series") {
+            const el = document.getElementById("conference-gallery") || document.getElementById("gallery");
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+                window.history.pushState({}, "", "/dubai-series#conference-gallery");
+                return;
             }
-            navigate(`${targetPath}#gallery`);
+        }
+        if (!activeSeries) {
+            navigate("/gallery");
             return;
         }
-        navigate("/gallery");
-    };
-
-    const handleTestimonialsNav = (e) => {
-        e.preventDefault();
-        setMobileOpen(false);
-        const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-        if (activeSeries) {
-            const targetPath = `/${activeSeries}`;
-            if (currentPath === targetPath) {
-                const el = document.getElementById("testimonials");
-                if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
-                    window.history.pushState({}, "", `${targetPath}#testimonials`);
-                    return;
-                }
-            }
-            navigate(`${targetPath}#testimonials`);
-            return;
-        }
-        navigate("/testimonials");
+        // Always open the dedicated gallery page for any series
+        navigate(`/gallery?series=${encodeURIComponent(activeSeries)}`);
     };
 
     const handlePartnersNav = (e) => {
@@ -160,7 +140,12 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                                                 key={s.slug}
                                                 to={`/${s.slug}`}
                                                 className="sc-dd-item"
-                                                onClick={() => setDropdownOpen(false)}
+                                                onClick={() => {
+                                                    setDropdownOpen(false);
+                                                    if (window.location.pathname === `/${s.slug}` && !window.location.hash) {
+                                                        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+                                                    }
+                                                }}
                                             >
                                                 <div className="sc-dd-thumb">
                                                     <img src={s.cover} alt={s.city} loading="lazy" />
@@ -206,20 +191,23 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                             )}
 
                             <a
-                                href={!activeSeries ? "/gallery" : `/${activeSeries}#gallery`}
+                                href={!activeSeries ? "/gallery" : `/gallery?series=${activeSeries}`}
                                 className={`sc-nav-link ${activePage === "gallery" ? "is-active" : ""}`}
                                 onClick={handleGalleryNav}
                             >
                                 Gallery
                             </a>
 
-                            <a
-                                href={!activeSeries ? "/testimonials" : `/${activeSeries}#testimonials`}
-                                className={`sc-nav-link ${activePage === "testimonials" ? "is-active" : ""}`}
-                                onClick={handleTestimonialsNav}
+                            <Link
+                                to="/speaker-wall"
+                                className={`sc-nav-link sc-nav-speaker-wall ${
+                                    activePage === "speaker-wall" || activePage === "testimonials" ? "is-active" : ""
+                                }`}
+                                onClick={() => setMobileOpen(false)}
                             >
-                                Testimonials
-                            </a>
+                                <Sparkles size={14} style={{ color: "var(--sc-gold)" }} />
+                                <span>Speaker Wall</span>
+                            </Link>
                         </nav>
 
                         {/* Right Action: Aeroplane Animation */}
@@ -246,7 +234,12 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                     <Link to="/" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
                         Home
                     </Link>
-                    <Link to="/dubai-series" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
+                    <Link to="/dubai-series" className="sc-nav-link" onClick={() => {
+                        setMobileOpen(false);
+                        if (window.location.pathname === "/dubai-series" && !window.location.hash) {
+                            window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+                        }
+                    }}>
                         🇦🇪 Dubai Series (Live Event)
                     </Link>
                     <Link to="/paris-series" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
@@ -277,13 +270,19 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                     <Link to="/paris-series#tracks" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
                         Paris Summit Tracks & Focus
                     </Link>
-                    <a
-                        href={!activeSeries ? "/testimonials" : `/${activeSeries}#testimonials`}
+                    <Link
+                        to="/speaker-wall"
                         className="sc-nav-link"
-                        onClick={handleTestimonialsNav}
+                        style={{
+                            color: "var(--sc-gold)",
+                            fontWeight: 700,
+                            background: "rgba(226, 184, 92, 0.1)",
+                            border: "1px solid rgba(226, 184, 92, 0.32)",
+                        }}
+                        onClick={() => setMobileOpen(false)}
                     >
-                        Speaker Testimonials & Reviews
-                    </a>
+                        ✦ Speaker Wall
+                    </Link>
                     <Link to="/dubai-series#event-details" className="sc-nav-link" onClick={handleSectionNav("event-details")}>
                         Event Details & What's Provided
                     </Link>
@@ -306,13 +305,12 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                     >
                         Agenda
                     </Link>
-                    <a
-                        href={!activeSeries ? "/gallery" : `/${activeSeries}#gallery`}
-                        className="sc-nav-link"
-                        onClick={handleGalleryNav}
-                    >
-                        Gallery
-                    </a>
+                    <Link to="/dubai-series#conference-gallery" className="sc-nav-link" onClick={handleSectionNav("conference-gallery")}>
+                        Conference Gallery
+                    </Link>
+                    <Link to="/dubai-series#gallery" className="sc-nav-link" onClick={handleSectionNav("gallery")}>
+                        Experience Gallery
+                    </Link>
                     <a href="#partners" className="sc-nav-link" onClick={handlePartnersNav}>
                         Supporting Partners
                     </a>

@@ -56,6 +56,11 @@ export default function SiteFooter({ onAdminClick }) {
                                 <Link to="/dubai-series#speakers">Speakers Directory</Link>
                             </li>
                             <li>
+                                <Link to="/speaker-wall" style={{ color: "var(--sc-gold)", fontWeight: 600 }}>
+                                    ✦ Speaker Wall
+                                </Link>
+                            </li>
+                            <li>
                                 <Link to="/dubai-series/agenda">Agenda</Link>
                             </li>
                             <li>

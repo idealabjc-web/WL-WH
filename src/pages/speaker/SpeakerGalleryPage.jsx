@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   Image as ImageIcon,
   Video,
@@ -85,6 +86,16 @@ export default function SpeakerGalleryPage({ eventSlug = "dubai", eventName = "D
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [previewIndex, filteredItems.length]);
+
+  // Lock background page scroll while popup modal is open
+  useEffect(() => {
+    if (previewIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [previewIndex]);
 
   return (
     <div className="space-y-6 pb-20 sm:pb-8">
@@ -302,101 +313,106 @@ export default function SpeakerGalleryPage({ eventSlug = "dubai", eventName = "D
         </div>
       )}
 
-      {/* Fullscreen Lightbox */}
-      {previewIndex !== null && currentPreviewItem && (
-        <div
-          className="fixed inset-0 z-50 bg-black/95 flex flex-col justify-between backdrop-blur-md"
-          onClick={() => setPreviewIndex(null)}
-        >
+      {/* Viewport-Centered Popup Modal via Portal (escapes parent transform containing block) */}
+      {previewIndex !== null &&
+        currentPreviewItem &&
+        createPortal(
           <div
-            className="flex items-center justify-between p-4 bg-gradient-to-b from-black/80 to-transparent"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+            onClick={() => setPreviewIndex(null)}
           >
-            <div className="flex items-center gap-3 text-white">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#4457F5] text-white uppercase">
-                {getCategoryLabel(currentPreviewItem.category)}
-              </span>
-              <span className="text-sm font-medium truncate max-w-xs sm:max-w-md">
-                {currentPreviewItem.caption || currentPreviewItem.filename}
-              </span>
+            <div
+              className="relative w-full max-w-4xl max-h-[90vh] rounded-3xl bg-[#070C24] border border-white/15 shadow-2xl overflow-hidden flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Popup Top Header Bar */}
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#0A1233] border-b border-white/10">
+                <div className="flex items-center gap-2.5 text-white min-w-0">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#4457F5] text-white uppercase shrink-0">
+                    {getCategoryLabel(currentPreviewItem.category)}
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold truncate text-slate-100">
+                    {currentPreviewItem.caption || currentPreviewItem.filename}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={currentPreviewItem.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download={currentPreviewItem.filename}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#4457F5] hover:bg-[#3446d8] text-white text-xs font-bold transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Download</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewIndex(null)}
+                    aria-label="Close popup"
+                    className="p-2 rounded-full bg-white/10 hover:bg-red-500/80 text-white transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Popup Media Stage */}
+              <div className="relative flex-1 min-h-[280px] max-h-[74vh] bg-[#040717] flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+                {previewIndex > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewIndex(previewIndex - 1)}
+                    aria-label="Previous image"
+                    className="absolute left-3 sm:left-4 p-2.5 sm:p-3 rounded-full bg-black/70 hover:bg-[#4457F5] border border-white/15 text-white transition-all hover:scale-105 z-10 cursor-pointer shadow-lg"
+                  >
+                    <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </button>
+                )}
+
+                {currentPreviewItem.media_type === "video" ? (
+                  <video
+                    src={currentPreviewItem.url}
+                    controls
+                    autoPlay
+                    className="max-h-[68vh] max-w-full rounded-xl shadow-2xl object-contain"
+                  />
+                ) : (
+                  <img
+                    src={currentPreviewItem.url}
+                    alt={currentPreviewItem.caption || currentPreviewItem.filename}
+                    className="max-h-[68vh] max-w-full w-auto h-auto rounded-xl shadow-2xl object-contain select-none"
+                  />
+                )}
+
+                {previewIndex < filteredItems.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewIndex(previewIndex + 1)}
+                    aria-label="Next image"
+                    className="absolute right-3 sm:right-4 p-2.5 sm:p-3 rounded-full bg-black/70 hover:bg-[#4457F5] border border-white/15 text-white transition-all hover:scale-105 z-10 cursor-pointer shadow-lg"
+                  >
+                    <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </button>
+                )}
+              </div>
+
+              {/* Popup Footer Bar */}
+              <div className="px-4 sm:px-6 py-3 bg-[#0A1233] border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                <span>
+                  {currentPreviewItem.created_at
+                    ? new Date(currentPreviewItem.created_at).toLocaleDateString()
+                    : "Official Conference Media"}
+                </span>
+                <span className="font-bold text-[#8B9BFF]">
+                  Image {previewIndex + 1} of {filteredItems.length}
+                </span>
+              </div>
             </div>
-
-            <div className="flex items-center gap-2">
-              <a
-                href={currentPreviewItem.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                download={currentPreviewItem.filename}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#4457F5] hover:bg-[#3446d8] text-white text-xs font-bold transition-colors"
-              >
-                <Download className="w-4 h-4" />
-                <span className="hidden sm:inline">Download</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => setPreviewIndex(null)}
-                className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-
-          <div
-            className="relative flex-1 flex items-center justify-center p-4 max-h-[82vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {previewIndex > 0 && (
-              <button
-                type="button"
-                onClick={() => setPreviewIndex(previewIndex - 1)}
-                className="absolute left-4 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-transform hover:scale-110 z-10 cursor-pointer"
-              >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-            )}
-
-            {currentPreviewItem.media_type === "video" ? (
-              <video
-                src={currentPreviewItem.url}
-                controls
-                autoPlay
-                className="max-h-full max-w-full rounded-xl shadow-2xl object-contain"
-              />
-            ) : (
-              <img
-                src={currentPreviewItem.url}
-                alt={currentPreviewItem.caption || currentPreviewItem.filename}
-                className="max-h-full max-w-full rounded-xl shadow-2xl object-contain"
-              />
-            )}
-
-            {previewIndex < filteredItems.length - 1 && (
-              <button
-                type="button"
-                onClick={() => setPreviewIndex(previewIndex + 1)}
-                className="absolute right-4 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-transform hover:scale-110 z-10 cursor-pointer"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
-            )}
-          </div>
-
-          <div
-            className="p-4 bg-gradient-to-t from-black/80 to-transparent flex items-center justify-between text-xs text-slate-300"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <span>
-              {currentPreviewItem.created_at
-                ? new Date(currentPreviewItem.created_at).toLocaleDateString()
-                : ""}
-            </span>
-            <span>
-              Item {previewIndex + 1} of {filteredItems.length}
-            </span>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

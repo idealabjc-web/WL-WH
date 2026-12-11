@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback } from "react";
 import { Sparkles, Sun, Moon, Award } from "lucide-react";
 import { getCountryFlagUrl, getCountryName } from "../utils/countryFlags";
 
-export default function HangingBadgePull({ isDarkMode, onToggle, currentSpeaker, className = "" }) {
+export default function HangingBadgePull({ isDarkMode, onToggle, currentSpeaker, eventConfig = null, className = "" }) {
     const [pullY, setPullY] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
     const [isAnimating, setIsAnimating] = useState(false);
@@ -130,9 +130,12 @@ export default function HangingBadgePull({ isDarkMode, onToggle, currentSpeaker,
         }, 120);
     };
 
+    const badgeCode = eventConfig?.code || "WL";
+    const badgeEventLabel = (eventConfig?.name || "DUBAI 2026").replace(/\s*Series\s*/i, " ").toUpperCase();
+    const badgeYear = (eventConfig?.dates || "2026").match(/\d{4}/)?.[0] || "2026";
     const speakerName = currentSpeaker?.name || "VIP Speaker";
     const speakerPhoto = currentSpeaker?.photoUrl;
-    const speakerId = currentSpeaker?.id ? String(currentSpeaker.id).toUpperCase() : "SPK-2026";
+    const speakerId = currentSpeaker?.id ? String(currentSpeaker.id).toUpperCase() : `SPK-${badgeYear}`;
     const speakerCountry = currentSpeaker?.country || null;
     const speakerFlagUrl = speakerCountry ? getCountryFlagUrl(speakerCountry, "w40") : null;
     const speakerCountryName = speakerCountry ? getCountryName(speakerCountry) : null;
@@ -271,10 +274,10 @@ export default function HangingBadgePull({ isDarkMode, onToggle, currentSpeaker,
                         <div className="flex items-center justify-between pb-1.5 border-b border-black/10 dark:border-white/10">
                             <div className="flex items-center gap-1">
                                 <div className="w-3.5 h-3.5 rounded bg-gradient-to-br from-[#4457F5] to-[#7A4DF0] flex items-center justify-center text-[7px] font-black text-white">
-                                    WL
+                                    {badgeCode}
                                 </div>
                                 <span className={`text-[7px] font-extrabold uppercase tracking-tight ${isDarkMode ? 'text-[#8B9BFF]' : 'text-indigo-700'}`}>
-                                    DUBAI 2026
+                                    {badgeEventLabel}
                                 </span>
                             </div>
                             <Award size={10} className={isDarkMode ? "text-amber-400" : "text-amber-500"} />

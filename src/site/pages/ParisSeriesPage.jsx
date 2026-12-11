@@ -6,7 +6,6 @@ import FrenchFlagAnimation from "../components/FrenchFlagAnimation";
 import HeroCinemaSlideshow from "../components/HeroCinemaSlideshow";
 import ParisFlightLandingIntro from "../components/ParisFlightLandingIntro";
 import ScrollFlyIn from "../components/ScrollFlyIn";
-import DubaiTestimonialsSection from "../components/DubaiTestimonialsSection";
 import { VaporCountdown } from "@/components/ui/countdown-vapor-digits";
 import { PARIS_EVENT, PARIS_KEYNOTE_FACULTY, BRAND } from "../seriesData";
 import { getCountryFlagUrl } from "../../utils/countryFlags";
@@ -425,14 +424,14 @@ export default function ParisSeriesPage({ onAdminClick }) {
                                 }}
                             >
                                 <div style={{ position: "absolute", top: 0, left: "20%", right: "20%", height: "2px", background: "linear-gradient(90deg, transparent, #60a5fa, transparent)" }} />
-                                
+
                                 <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "4px 12px", borderRadius: "999px", background: "rgba(91, 124, 250, 0.15)", border: "1px solid rgba(91, 124, 250, 0.3)", marginBottom: "14px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.15em", color: "#9bb5ff" }}>
                                     <Sparkles size={12} style={{ color: "#fde047" }} />
                                     <span>OFFICIAL SUMMIT HOST</span>
                                 </div>
 
                                 <FrenchFlagAnimation width={240} height={130} />
-                                
+
                                 <div style={{ marginTop: "16px" }}>
                                     <div style={{ fontFamily: "var(--sc-display)", fontSize: "22px", fontWeight: 700, color: "#ffffff" }}>
                                         Paris, France 🇫🇷
@@ -1027,14 +1026,6 @@ export default function ParisSeriesPage({ onAdminClick }) {
                     </div>
                 </div>
             </section>
-
-            {/* ─── VOICES & TESTIMONIALS ────────────────────── */}
-            <DubaiTestimonialsSection
-                id="testimonials"
-                eyebrow="VOICES OF EXCELLENCE · SUMMIT TESTIMONIALS"
-                title={<>Speaker <span className="sc-blue-text">Testimonials</span> &amp; Reviews</>}
-                subtitle="Discover genuine reflections, endorsements, and experiences shared by keynote speakers, chairs, and international delegates across the Speaker Chapters series."
-            />
 
             {/* Lightbox Modal */}
             {lightboxImage && (

@@ -102,6 +102,15 @@ export default function CheckinPage({
         ? (speakers.find(s => s.id === currentSpeaker.id) || currentSpeaker) 
         : null;
 
+    const defaultEventDay = currentEvent?.days?.[0] || "November 25";
+    const eventVenueShort = (!currentEvent || currentEvent.slug === "dubai")
+        ? "Holiday Inn Express"
+        : (currentEvent.venueShort && currentEvent.venueShort !== "Coming Soon"
+            ? currentEvent.venueShort
+            : `${currentEvent.city}, ${currentEvent.country}`);
+    const eventWifiName = `WL-WH-${(currentEvent?.shortName || currentEvent?.city || "Dubai").replace(/\s+/g, "")}-VIP`;
+    const eventYear = (currentEvent?.dates || "2026").match(/\d{4}/)?.[0] || "2026";
+
     const mySpeakerSessions = useMemo(() => {
         if (!mySpeaker) return [];
         if (Array.isArray(mySpeaker.sessions) && mySpeaker.sessions.length > 0) {
@@ -110,14 +119,14 @@ export default function CheckinPage({
         if (mySpeaker.day || mySpeaker.timeSlot || mySpeaker.time_slot || mySpeaker.conferenceRoom || mySpeaker.conference_room) {
             return [{
                 id: 'primary',
-                day: mySpeaker.day || 'November 25',
+                day: mySpeaker.day || defaultEventDay,
                 timeSlot: mySpeaker.timeSlot || mySpeaker.time_slot || '10:30 – 10:55',
                 conferenceRoom: mySpeaker.conferenceRoom || mySpeaker.conference_room || mySpeaker.room || 'Room 1',
                 sessionTitle: mySpeaker.sessionTitle || mySpeaker.session_title
             }];
         }
         return [];
-    }, [mySpeaker]);
+    }, [mySpeaker, defaultEventDay]);
 
     const [qrDataUrl, setQrDataUrl] = useState(mySpeaker?.qrUrl || "");
     const [noteInput, setNoteInput] = useState(mySpeaker?.concerns || "");
@@ -597,12 +606,12 @@ export default function CheckinPage({
                                                     className="text-xs sm:text-sm font-bold text-white mt-1 truncate"
                                                     title={mySpeakerSessions.length > 1 
                                                         ? mySpeakerSessions.map((s, i) => `Slot ${i + 1}: ${s.day} · ${formatTimeAmPm(s.timeSlot || s.time_slot)} (${s.conferenceRoom || s.conference_room || "Room 1"})`).join("\n")
-                                                        : (mySpeaker.day ? `${mySpeaker.day}${mySpeaker.timeSlot || mySpeaker.time_slot ? ` · ${formatTimeAmPm(mySpeaker.timeSlot || mySpeaker.time_slot)}` : ""}` : "November 25 · 10:30 AM – 10:55 AM")
+                                                        : (mySpeaker.day ? `${mySpeaker.day}${mySpeaker.timeSlot || mySpeaker.time_slot ? ` · ${formatTimeAmPm(mySpeaker.timeSlot || mySpeaker.time_slot)}` : ""}` : `${defaultEventDay} · Schedule TBD`)
                                                     }
                                                 >
                                                     {mySpeakerSessions.length > 1 
                                                         ? `${mySpeakerSessions.length} Confirmed Slots (${[...new Set(mySpeakerSessions.map(s => s.day?.replace('November ', 'Nov ')))].join(' & ')})` 
-                                                        : (mySpeaker.day ? `${mySpeaker.day}${mySpeaker.timeSlot || mySpeaker.time_slot ? ` · ${formatTimeAmPm(mySpeaker.timeSlot || mySpeaker.time_slot)}` : ""}` : "November 25 · 10:30 AM – 10:55 AM")}
+                                                        : (mySpeaker.day ? `${mySpeaker.day}${mySpeaker.timeSlot || mySpeaker.time_slot ? ` · ${formatTimeAmPm(mySpeaker.timeSlot || mySpeaker.time_slot)}` : ""}` : `${defaultEventDay} · Schedule TBD`)}
                                                 </div>
                                             </div>
 
@@ -614,13 +623,13 @@ export default function CheckinPage({
                                                 <div 
                                                     className="text-xs sm:text-sm font-bold text-white mt-1 truncate" 
                                                     title={mySpeakerSessions.length > 1 
-                                                        ? [...new Set(mySpeakerSessions.map(s => s.conferenceRoom || s.conference_room || s.room).filter(Boolean))].join(", ") + " · Holiday Inn Express" 
-                                                        : `${mySpeaker.conferenceRoom || mySpeaker.room || "Room 1"} · Holiday Inn Express`
+                                                        ? [...new Set(mySpeakerSessions.map(s => s.conferenceRoom || s.conference_room || s.room).filter(Boolean))].join(", ") + ` · ${eventVenueShort}` 
+                                                        : `${mySpeaker.conferenceRoom || mySpeaker.room || "Room 1"} · ${eventVenueShort}`
                                                     }
                                                 >
                                                     {mySpeakerSessions.length > 1 
-                                                        ? `${[...new Set(mySpeakerSessions.map(s => s.conferenceRoom || s.conference_room || s.room).filter(Boolean))].join(" & ")} · Holiday Inn Express` 
-                                                        : `${mySpeaker.conferenceRoom || mySpeaker.room || "Room 1"} · Holiday Inn Express`}
+                                                        ? `${[...new Set(mySpeakerSessions.map(s => s.conferenceRoom || s.conference_room || s.room).filter(Boolean))].join(" & ")} · ${eventVenueShort}` 
+                                                        : `${mySpeaker.conferenceRoom || mySpeaker.room || "Room 1"} · ${eventVenueShort}`}
                                                 </div>
                                             </div>
 
@@ -700,7 +709,7 @@ export default function CheckinPage({
 
                                                 <div className={`grid gap-2.5 ${mySpeakerSessions.length > 1 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" : "grid-cols-1"}`}>
                                                     {mySpeakerSessions.map((sess, idx) => {
-                                                        const sDay = sess.day || "November 25";
+                                                        const sDay = sess.day || defaultEventDay;
                                                         const sTime = formatTimeAmPm(sess.timeSlot || sess.time_slot);
                                                         const sRoom = sess.conferenceRoom || sess.conference_room || sess.room || "Room 1";
                                                         const sTitle = sess.sessionTitle || sess.session_title || mySpeaker.sessionTitle;
@@ -967,8 +976,8 @@ export default function CheckinPage({
                                                         <span>Backstage Dedicated Wi-Fi</span>
                                                     </div>
                                                     <div className="text-xs text-[#B4BEE6] space-y-1">
-                                                        <div><strong className="text-white">Network:</strong> WL-WH-Dubai-VIP</div>
-                                                        <div><strong className="text-white">Passkey:</strong> Keynote2026</div>
+                                                        <div><strong className="text-white">Network:</strong> {eventWifiName}</div>
+                                                        <div><strong className="text-white">Passkey:</strong> Keynote{eventYear}</div>
                                                         <div className="text-[11px] text-emerald-400 font-mono">1 Gbps Symmetric Fibre</div>
                                                     </div>
                                                 </div>

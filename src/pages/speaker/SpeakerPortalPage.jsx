@@ -44,6 +44,27 @@ function getInitialTab() {
 
 export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
     const eventConfig = currentEvent || getEventConfig(speaker?.eventSlug || "dubai");
+    const isDubaiEvent = (eventConfig?.slug || "dubai") === "dubai";
+    const eventBadgeTitle = (eventConfig?.name || "Dubai 2026").replace(/\s*Series\s*/i, " ").toUpperCase();
+    const eventCityCountry = `${eventConfig?.city || "Dubai"}, ${eventConfig?.country || "United Arab Emirates"}`;
+    const eventVenueTitle = isDubaiEvent
+        ? "Holiday Inn Express Dubai Airport by IHG"
+        : (eventConfig?.venue && eventConfig.venue !== "Coming Soon"
+            ? eventConfig.venue
+            : `${eventConfig?.city || "Paris"} Conference Venue (Coming Soon)`);
+    const eventVenueSubtitle = isDubaiEvent
+        ? "Opposite Terminal 3, Dubai, United Arab Emirates"
+        : (eventConfig?.venueAddress || eventCityCountry);
+    const eventDirectionsUrl = isDubaiEvent
+        ? "https://www.google.com/maps/dir/Dubai+International+Airport/Holiday+Inn+Express+Dubai+Airport+by+IHG"
+        : (eventConfig?.mapsUrl || `https://www.google.com/maps/search/${encodeURIComponent(eventCityCountry)}`);
+    const eventMapEmbedSrc = isDubaiEvent
+        ? "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d720.915840596978!2d55.360557209372416!3d25.242778564800638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5cf8c26f4ab3%3A0x285ae6aa75f7e0d2!2sHoliday%20Inn%20Express%20Dubai%20Airport%20by%20IHG!5e0!3m2!1sen!2sin!4v1790060837841!5m2!1sen!2sin"
+        : `https://www.google.com/maps?q=${encodeURIComponent(
+            eventConfig?.venue && eventConfig.venue !== "Coming Soon"
+                ? `${eventConfig.venue}, ${eventConfig.city}, ${eventConfig.country}`
+                : eventCityCountry
+          )}&output=embed`;
     const [tab, setTab] = useState(getInitialTab);
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
     const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -436,6 +457,7 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                     }
                 }} 
                 currentSpeaker={currentSpeaker} 
+                eventConfig={eventConfig}
                 className="hidden sm:block"
             />
 
@@ -563,11 +585,11 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                         <div className="relative z-10 w-full max-w-7xl mx-auto pb-4 pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 text-xs font-semibold text-[#B4BEE6]">
                             <div className="flex items-center gap-2">
                                 <Calendar size={14} className="text-[#8B9BFF]" />
-                                <span>November 24–26, 2026</span>
+                                <span>{eventConfig?.dates || "November 25 – 26, 2026"}</span>
                             </div>
                             <div className="flex items-center gap-1.5">
                                 <MapPin size={14} className="text-[#8B9BFF]" />
-                                <span>Dubai, United Arab Emirates</span>
+                                <span>{eventCityCountry}</span>
                             </div>
                             <a 
                                 href="tel:+33754445418" 
@@ -588,7 +610,7 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#4457F5" className="animate-spin shrink-0 drop-shadow-[0_0_8px_rgba(68,87,245,0.9)]" style={{ animationDuration: "8s" }}>
                                     <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
                                 </svg>
-                                <span>DUBAI 2026</span>
+                                <span>{eventBadgeTitle}</span>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#4457F5" className="animate-spin shrink-0 drop-shadow-[0_0_8px_rgba(68,87,245,0.9)]" style={{ animationDuration: "8s" }}>
                                     <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
                                 </svg>
@@ -604,7 +626,7 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#4457F5" className="animate-spin shrink-0 drop-shadow-[0_0_8px_rgba(68,87,245,0.9)]" style={{ animationDuration: "8s" }}>
                                     <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
                                 </svg>
-                                <span>DUBAI 2026</span>
+                                <span>{eventBadgeTitle}</span>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#4457F5" className="animate-spin shrink-0 drop-shadow-[0_0_8px_rgba(68,87,245,0.9)]" style={{ animationDuration: "8s" }}>
                                     <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
                                 </svg>
@@ -640,6 +662,7 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                                 toast={toast} 
                                 isSpeaker={true}
                                 currentSpeaker={currentSpeaker}
+                                currentEvent={eventConfig}
                                 forcedSubTab="home"
                                 onNavigateTab={handleTabChange}
                             />
@@ -653,14 +676,14 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                                             <div>
                                                 <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8B9BFF]">CONFERENCE VENUE &amp; LOCATION</div>
                                                 <h2 className="text-lg sm:text-xl font-black text-white mt-0.5">
-                                                    Holiday Inn Express Dubai Airport by IHG
+                                                    {eventVenueTitle}
                                                 </h2>
                                                 <p className="text-xs text-[#9AA5CC] mt-0.5">
-                                                    Opposite Terminal 3, Dubai, United Arab Emirates
+                                                    {eventVenueSubtitle}
                                                 </p>
                                             </div>
                                             <a 
-                                                href="https://www.google.com/maps/dir/Dubai+International+Airport/Holiday+Inn+Express+Dubai+Airport+by+IHG"
+                                                href={eventDirectionsUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[#4457F5] hover:bg-[#3B6CF6] text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-blue-600/30 shrink-0 self-start sm:self-auto btn-shimmer active:scale-95"
@@ -671,7 +694,7 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                                     </div>
                                     <div className="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-[#1E2A5A] shadow-inner mt-2">
                                         <iframe 
-                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d720.915840596978!2d55.360557209372416!3d25.242778564800638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5cf8c26f4ab3%3A0x285ae6aa75f7e0d2!2sHoliday%20Inn%20Express%20Dubai%20Airport%20by%20IHG!5e0!3m2!1sen!2sin!4v1790060837841!5m2!1sen!2sin" 
+                                            src={eventMapEmbedSrc}
                                             width="100%" 
                                             height="100%" 
                                             style={{ border: 0 }} 
@@ -681,24 +704,30 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                                         />
                                     </div>
 
-                                    {/* Shuttle Service Notice below Map */}
+                                    {/* Shuttle / Arrival Transfer Notice below Map */}
                                     <div className="mt-3.5 p-3 sm:p-3.5 rounded-2xl bg-[#050A1F]/80 border border-[#1E2A5A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#d2d6ea]">
                                         <div className="flex items-center gap-2.5">
                                             <span className="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
                                                 <Bus size={14} />
                                             </span>
                                             <span className="leading-snug">
-                                                <b className="text-white font-semibold">Note:</b> Complimentary shuttle service will be available from Dubai International Airport to the hotel.
+                                                {isDubaiEvent ? (
+                                                    <><b className="text-white font-semibold">Note:</b> Complimentary shuttle service will be available from Dubai International Airport to the hotel.</>
+                                                ) : (
+                                                    <><b className="text-white font-semibold">Note:</b> Official venue address and airport transfer details for {eventConfig?.city || "Paris"} will be shared with confirmed speakers ahead of arrival.</>
+                                                )}
                                             </span>
                                         </div>
-                                        <button
-                                            type="button"
-                                            onClick={() => setShowShuttleModal(true)}
-                                            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 bg-[#4457F5] hover:bg-[#3B6CF6] text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-blue-600/30 shrink-0 self-start sm:self-auto btn-shimmer active:scale-95 cursor-pointer"
-                                        >
-                                            <FileText size={13} />
-                                            <span>View PDF</span>
-                                        </button>
+                                        {isDubaiEvent && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setShowShuttleModal(true)}
+                                                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 bg-[#4457F5] hover:bg-[#3B6CF6] text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-blue-600/30 shrink-0 self-start sm:self-auto btn-shimmer active:scale-95 cursor-pointer"
+                                            >
+                                                <FileText size={13} />
+                                                <span>View PDF</span>
+                                            </button>
+                                        )}
                                     </div>
 
                                     {/* On-Site Contact & Photography (DOP) Notice */}
@@ -1319,7 +1348,7 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                     {/* Footer */}
                     <div className="pt-3 border-t border-[#1E2A5A] flex items-center justify-between">
                         <span className="text-xs text-[#9AA5CC] font-mono bg-[#1E2A5A]/40 px-2.5 py-1 rounded-lg border border-[#1E2A5A]">
-                            WL-WH Dubai 2026 Credentials
+                            {eventConfig?.fullName || "WL-WH Dubai 2026"} Credentials
                         </span>
                         <button
                             onClick={() => setShowCertificateModal(false)}

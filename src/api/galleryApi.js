@@ -11,7 +11,12 @@ export async function fetchGalleryItems(eventSlug) {
       .order("created_at", { ascending: false });
 
     if (eventSlug) {
-      query = query.eq("event_slug", eventSlug);
+      const clean = eventSlug.replace(/-series$/, "").toLowerCase();
+      if (clean === "dubai") {
+        query = query.or("event_slug.eq.dubai,event_slug.eq.dubai-series,event_slug.is.null");
+      } else {
+        query = query.or(`event_slug.eq.${clean},event_slug.eq.${clean}-series`);
+      }
     }
 
     const { data, error } = await query;

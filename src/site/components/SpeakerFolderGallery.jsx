@@ -50,7 +50,6 @@ export default function SpeakerFolderGallery({
     const [folderViewMode, setFolderViewMode] = useState("masonry"); // "masonry" | "contain"
 
     const galleryTopRef = useRef(null);
-    const isFirstRender = useRef(true);
 
     const scrollToGalleryStart = () => {
         if (galleryTopRef.current) {
@@ -64,24 +63,18 @@ export default function SpeakerFolderGallery({
         }
     };
 
-    useEffect(() => {
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
-            return;
-        }
-        // Smoothly position start of gallery/album right below sticky navigation bar
-        const timer = setTimeout(() => {
-            scrollToGalleryStart();
-        }, 50);
-        return () => clearTimeout(timer);
-    }, [selectedSpeakerId]);
-
     const handleOpenFolder = (speakerId) => {
         setSelectedSpeakerId(speakerId);
+        setTimeout(() => {
+            scrollToGalleryStart();
+        }, 50);
     };
 
     const handleBackToFolders = () => {
         setSelectedSpeakerId(null);
+        setTimeout(() => {
+            scrollToGalleryStart();
+        }, 50);
     };
 
     // Group gallery items by speaker
@@ -569,7 +562,7 @@ export default function SpeakerFolderGallery({
                                                     } else if (spk.photoUrl && e.target.src !== spk.photoUrl) {
                                                         e.target.src = spk.photoUrl;
                                                     } else {
-                                                        e.target.style.display = "none";
+                                                        e.target.src = "/dubai_bg.jpg";
                                                     }
                                                 }}
                                             />
@@ -604,13 +597,19 @@ export default function SpeakerFolderGallery({
                         })}
                     </div>
 
-                    {filteredFolders.length === 0 && generalHighlights.length === 0 && (
+                    {loading ? (
+                        <div className="p-16 text-center text-slate-400 bg-white/5 rounded-3xl border border-white/10">
+                            <div className="w-8 h-8 mx-auto mb-3 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
+                            <h4 className="font-bold text-white text-base">Loading Conference Gallery...</h4>
+                            <p className="text-xs text-slate-400 mt-1">Fetching speaker albums and event photos</p>
+                        </div>
+                    ) : filteredFolders.length === 0 && generalHighlights.length === 0 ? (
                         <div className="p-16 text-center text-slate-400 bg-white/5 rounded-3xl border border-white/10">
                             <Camera size={40} className="mx-auto mb-3 text-amber-400 opacity-60" />
                             <h4 className="font-bold text-white text-base">No speaker photo albums match your search</h4>
                             <p className="text-xs text-slate-400 mt-1">Try searching with a different name.</p>
                         </div>
-                    )}
+                    ) : null}
                     </>
                     )}
                 </div>
@@ -719,6 +718,13 @@ export default function SpeakerFolderGallery({
                                                 alt={item.caption || activeFolder.speaker.name}
                                                 className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02]"
                                                 loading="lazy"
+                                                onError={(e) => {
+                                                    if (activeFolder.speaker?.photoUrl && e.target.src !== activeFolder.speaker.photoUrl) {
+                                                        e.target.src = activeFolder.speaker.photoUrl;
+                                                    } else {
+                                                        e.target.src = "/dubai_bg.jpg";
+                                                    }
+                                                }}
                                             />
                                         )}
 
@@ -771,6 +777,13 @@ export default function SpeakerFolderGallery({
                                                     alt={item.caption || activeFolder.speaker.name}
                                                     className="relative z-10 max-w-full max-h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
                                                     loading="lazy"
+                                                    onError={(e) => {
+                                                        if (activeFolder.speaker?.photoUrl && e.target.src !== activeFolder.speaker.photoUrl) {
+                                                            e.target.src = activeFolder.speaker.photoUrl;
+                                                        } else {
+                                                            e.target.src = "/dubai_bg.jpg";
+                                                        }
+                                                    }}
                                                 />
                                             </>
                                         )}
