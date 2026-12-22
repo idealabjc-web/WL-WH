@@ -12,6 +12,8 @@ import DubaiSeriesPage from "./site/pages/DubaiSeriesPage";
 import ParisSeriesPage from "./site/pages/ParisSeriesPage";
 import CanadaSeriesPage from "./site/pages/CanadaSeriesPage";
 import JapanSeriesPage from "./site/pages/JapanSeriesPage";
+import NewYorkSeriesPage from "./site/pages/NewYorkSeriesPage";
+import MiamiSeriesPage from "./site/pages/MiamiSeriesPage";
 import PublicAgendaPage from "./site/pages/PublicAgendaPage";
 import TestimonialsPage from "./site/pages/TestimonialsPage";
 import SpeakerIndividualPage from "./site/pages/SpeakerIndividualPage";
@@ -385,6 +387,12 @@ export default function AdminApp() {
     }
     if (path === "/japan-series") {
         return <JapanSeriesPage onAdminClick={() => navigate("/admin/japan")} />;
+    }
+    if (path === "/newyork-series") {
+        return <NewYorkSeriesPage onAdminClick={() => navigate("/admin/newyork")} />;
+    }
+    if (path === "/miami-series") {
+        return <MiamiSeriesPage onAdminClick={() => navigate("/admin/miami")} />;
     }
 
     // 5. Other Series Pages: `/canada-series`, `/london-series`, etc.

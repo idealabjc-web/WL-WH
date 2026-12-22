@@ -44,7 +44,11 @@ export default function SpeakerIndividualPage({
                 ? "/images/site/canada_toronto_aurora.svg"
                 : currentEvent.slug === "japan"
                     ? "/images/site/japan_tokyo_twilight.svg"
-                    : "/dubai_bg.jpg";
+                    : currentEvent.slug === "newyork"
+                        ? "/images/site/newyork_series_cover.jpg"
+                        : currentEvent.slug === "miami"
+                            ? "/images/site/miami_series_cover.jpg"
+                            : "/dubai_bg.jpg";
     const highlightClass =
         currentEvent.slug === "paris"
             ? "text-blue-400"
@@ -52,7 +56,11 @@ export default function SpeakerIndividualPage({
                 ? "sc-crimson-text"
                 : currentEvent.slug === "japan"
                     ? "sc-sakura-text"
-                    : "sc-gold-text";
+                    : currentEvent.slug === "newyork"
+                        ? "sc-ny-text"
+                        : currentEvent.slug === "miami"
+                            ? "sc-miami-text"
+                            : "sc-gold-text";
 
     const [identifier, setIdentifier] = useState("");
     const [password, setPassword] = useState("");

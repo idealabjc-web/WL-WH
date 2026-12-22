@@ -48,6 +48,7 @@ export default function SpeakerFolderGallery({
     const [activeCategory, setActiveCategory] = useState("all"); // "all" | "day1" | "day2" | "day3_tour" | "other"
     const [mediaTypeFilter, setMediaTypeFilter] = useState("all"); // "all" | "photo" | "video"
     const [folderViewMode, setFolderViewMode] = useState("masonry"); // "masonry" | "contain"
+    const [visibleAllMediaCount, setVisibleAllMediaCount] = useState(24);
 
     const galleryTopRef = useRef(null);
 
@@ -383,7 +384,7 @@ export default function SpeakerFolderGallery({
                                 </div>
                             ) : (
                                 <div className="sc-conf-gallery">
-                                    {filteredAllMedia.map((item, idx) => {
+                                    {filteredAllMedia.slice(0, visibleAllMediaCount).map((item, idx) => {
                                         const isVideo = item.media_type === "video";
                                         const catLabel =
                                             item.category === "day1"
@@ -400,22 +401,27 @@ export default function SpeakerFolderGallery({
                                                 style={{ position: "relative" }}
                                             >
                                                 {isVideo ? (
-                                                    <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", background: "#050816" }}>
+                                                    <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", background: "linear-gradient(135deg, #0b1230 0%, #050816 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                                                         <video
                                                             src={item.url}
-                                                            autoPlay
                                                             muted
-                                                            loop
                                                             playsInline
-                                                            preload="auto"
+                                                            preload="none"
                                                             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                                                         />
+                                                        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "8px", background: "rgba(5, 8, 22, 0.45)" }}>
+                                                            <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "var(--sc-gold)", color: "#0b1030", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 24px rgba(0,0,0,0.45)" }}>
+                                                                <Play size={22} fill="currentColor" />
+                                                            </div>
+                                                            <span style={{ fontSize: "11px", fontWeight: 700, color: "#e2e8f0", letterSpacing: "0.08em", textTransform: "uppercase" }}>Click to Play Video</span>
+                                                        </div>
                                                     </div>
                                                 ) : (
                                                     <img
                                                         src={item.url}
                                                         alt={item.caption || item.filename || "Conference Photo"}
                                                         loading="lazy"
+                                                        decoding="async"
                                                     />
                                                 )}
                                                 <span
@@ -442,6 +448,17 @@ export default function SpeakerFolderGallery({
                                     })}
                                 </div>
                             )}
+                            {filteredAllMedia.length > visibleAllMediaCount && (
+                                <div className="flex justify-center pt-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => setVisibleAllMediaCount((c) => c + 24)}
+                                        className="px-6 py-2.5 rounded-full bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400/40 text-xs font-bold transition-all cursor-pointer"
+                                    >
+                                        Load More Media ({filteredAllMedia.length - visibleAllMediaCount} remaining)
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     ) : (
                     <>
@@ -453,29 +470,17 @@ export default function SpeakerFolderGallery({
                                 onClick={() => handleOpenFolder("__general__")}
                                 className="group relative cursor-pointer p-6 rounded-3xl bg-gradient-to-b from-white/10 via-white/5 to-transparent border border-white/10 hover:border-amber-400/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col items-center text-center"
                             >
-                                {/* 3D Overlapping Card Fan / Deck */}
+                                {/* 3D Overlapping Card Fan / Deck (single lazy cover image to save bandwidth) */}
                                 <div className="relative w-56 h-40 mb-6 flex items-center justify-center">
-                                    {/* Background Card 1 (Left tilted) */}
-                                    <div className="absolute w-36 h-36 rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl transform -rotate-12 -translate-x-8 translate-y-1 bg-slate-900 group-hover:-rotate-16 group-hover:-translate-x-10 transition-all duration-300">
-                                        <img
-                                            src={generalHighlights[2]?.url || generalHighlights[0]?.url}
-                                            alt=""
-                                            className="w-full h-full object-cover object-top opacity-80"
-                                        />
-                                    </div>
-                                    {/* Background Card 2 (Right tilted) */}
-                                    <div className="absolute w-36 h-36 rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl transform rotate-12 translate-x-8 translate-y-1 bg-slate-900 group-hover:rotate-16 group-hover:translate-x-10 transition-all duration-300">
-                                        <img
-                                            src={generalHighlights[1]?.url || generalHighlights[0]?.url}
-                                            alt=""
-                                            className="w-full h-full object-cover object-top opacity-80"
-                                        />
-                                    </div>
+                                    <div className="absolute w-36 h-36 rounded-2xl border-2 border-white/20 shadow-xl transform -rotate-12 -translate-x-8 translate-y-1 bg-gradient-to-br from-amber-500/20 via-slate-900 to-slate-950 group-hover:-rotate-16 group-hover:-translate-x-10 transition-all duration-300" />
+                                    <div className="absolute w-36 h-36 rounded-2xl border-2 border-white/20 shadow-xl transform rotate-12 translate-x-8 translate-y-1 bg-gradient-to-br from-indigo-500/20 via-slate-900 to-slate-950 group-hover:rotate-16 group-hover:translate-x-10 transition-all duration-300" />
                                     {/* Main Front Card */}
                                     <div className="relative z-10 w-40 h-40 rounded-2xl overflow-hidden border-2 border-amber-400/80 shadow-2xl bg-slate-950 group-hover:scale-105 transition-all duration-300">
                                         <img
                                             src={generalHighlights[0]?.url}
                                             alt="Summit Highlights"
+                                            loading="lazy"
+                                            decoding="async"
                                             className="w-full h-full object-cover object-top"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-2.5">
@@ -517,43 +522,17 @@ export default function SpeakerFolderGallery({
                                     onClick={() => handleOpenFolder(spk.id)}
                                     className="group relative cursor-pointer p-6 rounded-3xl bg-gradient-to-b from-white/10 via-white/5 to-transparent border border-white/10 hover:border-amber-400/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col items-center text-center"
                                 >
-                                    {/* 3D Overlapping Card Fan / Deck for each Speaker */}
+                                    {/* 3D Overlapping Card Fan / Deck (single lazy cover image to save bandwidth) */}
                                     <div className="relative w-56 h-40 mb-6 flex items-center justify-center">
-                                        {/* Background Card 1 (Left tilted) */}
-                                        <div className="absolute w-36 h-36 rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl transform -rotate-12 -translate-x-8 translate-y-1 bg-slate-900 group-hover:-rotate-16 group-hover:-translate-x-10 transition-all duration-300">
-                                            <img
-                                                src={card3}
-                                                alt=""
-                                                className="w-full h-full object-cover object-top opacity-80"
-                                                onError={(e) => {
-                                                    if (spk.photoUrl && e.target.src !== spk.photoUrl) {
-                                                        e.target.src = spk.photoUrl;
-                                                    } else if (items[0]?.url && e.target.src !== items[0].url) {
-                                                        e.target.src = items[0].url;
-                                                    }
-                                                }}
-                                            />
-                                        </div>
-                                        {/* Background Card 2 (Right tilted) */}
-                                        <div className="absolute w-36 h-36 rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl transform rotate-12 translate-x-8 translate-y-1 bg-slate-900 group-hover:rotate-16 group-hover:translate-x-10 transition-all duration-300">
-                                            <img
-                                                src={card2}
-                                                alt=""
-                                                className="w-full h-full object-cover object-top opacity-80"
-                                                onError={(e) => {
-                                                    if (spk.photoUrl && e.target.src !== spk.photoUrl) {
-                                                        e.target.src = spk.photoUrl;
-                                                    } else if (items[0]?.url && e.target.src !== items[0].url) {
-                                                        e.target.src = items[0].url;
-                                                    }
-                                                }}
-                                            />
-                                        </div>
+                                        <div className="absolute w-36 h-36 rounded-2xl border-2 border-white/20 shadow-xl transform -rotate-12 -translate-x-8 translate-y-1 bg-gradient-to-br from-amber-500/20 via-slate-900 to-slate-950 group-hover:-rotate-16 group-hover:-translate-x-10 transition-all duration-300" />
+                                        <div className="absolute w-36 h-36 rounded-2xl border-2 border-white/20 shadow-xl transform rotate-12 translate-x-8 translate-y-1 bg-gradient-to-br from-indigo-500/20 via-slate-900 to-slate-950 group-hover:rotate-16 group-hover:translate-x-10 transition-all duration-300" />
                                         {/* Main Front Card */}
                                         <div className="relative z-10 w-40 h-40 rounded-2xl overflow-hidden border-2 border-amber-400/80 shadow-2xl bg-slate-950 group-hover:scale-105 transition-all duration-300">
                                             <img
                                                 src={cover}
                                                 alt={spk.name}
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="w-full h-full object-cover object-top"
                                                 onError={(e) => {
                                                     // Fallback chain: gallery photo -> profile photo -> generic placeholder
@@ -705,7 +684,7 @@ export default function SpeakerFolderGallery({
                                     >
                                         {isVideo ? (
                                             <div className="relative w-full aspect-video bg-slate-950 flex items-center justify-center">
-                                                <video src={item.url} className="w-full h-full object-cover" />
+                                                <video src={item.url} preload="none" muted playsInline className="w-full h-full object-cover" />
                                                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:scale-110 transition-transform">
                                                     <div className="w-12 h-12 rounded-full bg-amber-400 text-black flex items-center justify-center shadow-lg">
                                                         <Play size={22} fill="currentColor" />
@@ -755,7 +734,7 @@ export default function SpeakerFolderGallery({
                                     >
                                         {isVideo ? (
                                             <div className="relative w-full h-full bg-slate-950 flex items-center justify-center">
-                                                <video src={item.url} className="w-full h-full object-cover" />
+                                                <video src={item.url} preload="none" muted playsInline className="w-full h-full object-cover" />
                                                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:scale-110 transition-transform">
                                                     <div className="w-12 h-12 rounded-full bg-amber-400 text-black flex items-center justify-center shadow-lg">
                                                         <Play size={22} fill="currentColor" />
@@ -763,29 +742,20 @@ export default function SpeakerFolderGallery({
                                                 </div>
                                             </div>
                                         ) : (
-                                            <>
-                                                {/* Ambient blurred glow backdrop */}
-                                                <img
-                                                    src={item.url}
-                                                    alt=""
-                                                    aria-hidden="true"
-                                                    className="absolute inset-0 w-full h-full object-cover blur-xl opacity-20 scale-110 pointer-events-none"
-                                                />
-                                                {/* Uncropped contained image */}
-                                                <img
-                                                    src={item.url}
-                                                    alt={item.caption || activeFolder.speaker.name}
-                                                    className="relative z-10 max-w-full max-h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
-                                                    loading="lazy"
-                                                    onError={(e) => {
-                                                        if (activeFolder.speaker?.photoUrl && e.target.src !== activeFolder.speaker.photoUrl) {
-                                                            e.target.src = activeFolder.speaker.photoUrl;
-                                                        } else {
-                                                            e.target.src = "/dubai_bg.jpg";
-                                                        }
-                                                    }}
-                                                />
-                                            </>
+                                            <img
+                                                src={item.url}
+                                                alt={item.caption || activeFolder.speaker.name}
+                                                className="relative z-10 max-w-full max-h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+                                                loading="lazy"
+                                                decoding="async"
+                                                onError={(e) => {
+                                                    if (activeFolder.speaker?.photoUrl && e.target.src !== activeFolder.speaker.photoUrl) {
+                                                        e.target.src = activeFolder.speaker.photoUrl;
+                                                    } else {
+                                                        e.target.src = "/dubai_bg.jpg";
+                                                    }
+                                                }}
+                                            />
                                         )}
 
                                         {/* Overlay on hover */}

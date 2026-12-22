@@ -245,6 +245,12 @@ export default function SiteHeader({ activeSeries = null, activePage = null, onA
                     <Link to="/paris-series" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
                         🇫🇷 Paris Series (March 2027)
                     </Link>
+                    <Link to="/newyork-series" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
+                        🇺🇸 New York Series (March 8–9, 2027)
+                    </Link>
+                    <Link to="/miami-series" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
+                        🇺🇸 Miami Series (Sept 8–10, 2027)
+                    </Link>
                     <Link to="/canada-series" className="sc-nav-link" onClick={() => setMobileOpen(false)}>
                         🇨🇦 Canada Series (2027)
                     </Link>

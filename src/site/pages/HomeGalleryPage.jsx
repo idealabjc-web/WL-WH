@@ -82,23 +82,14 @@ export default function HomeGalleryPage({ onAdminClick }) {
         };
     }, []);
 
-    // Preload Dubai gallery count for the series card badge
-    useEffect(() => {
-        fetchGalleryItems("dubai")
-            .then((res) => {
-                if (res.success && Array.isArray(res.data)) {
-                    setDubaiCount(res.data.length);
-                }
-            })
-            .catch(() => {});
-    }, []);
-
-    const loadSeriesGallery = (eventKey) => {
+    const loadSeriesGallery = (eventKey, forceRefresh = false) => {
         setLoadingGallery(true);
-        return fetchGalleryItems(eventKey)
+        return fetchGalleryItems(eventKey, { forceRefresh })
             .then((res) => {
                 if (res.success) {
-                    setGalleryItems(res.data || []);
+                    const list = res.data || [];
+                    setGalleryItems(list);
+                    if (eventKey === "dubai") setDubaiCount(list.length);
                 } else {
                     setGalleryItems([]);
                 }

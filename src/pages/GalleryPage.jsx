@@ -447,15 +447,13 @@ export default function GalleryPage({ currentEvent = { slug: "dubai", name: "Dub
                     <div className="relative w-full aspect-video flex items-center justify-center bg-slate-950">
                       <video
                         src={item.url}
-                        autoPlay
                         muted
-                        loop
                         playsInline
-                        preload="auto"
+                        preload="none"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-semibold flex items-center gap-1">
-                        <Film className="w-2.5 h-2.5 text-amber-400" /> Video
+                        <Film className="w-2.5 h-2.5 text-amber-400" /> Video (Click to Play)
                       </span>
                     </div>
                   ) : (

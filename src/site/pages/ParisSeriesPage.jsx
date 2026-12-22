@@ -393,7 +393,7 @@ export default function ParisSeriesPage({ onAdminClick }) {
                                 <div className="sc-paris-timer-footer">
                                     <span>
                                         <MapPin size={13} style={{ color: "#60a5fa" }} />
-                                        <span>Central Paris, France · Rooms 1 &amp; 2</span>
+                                        <span>{PARIS_EVENT.venue} · Rooms 1 &amp; 2</span>
                                     </span>
                                     <span>5-Day European Summit 🇫🇷</span>
                                 </div>
@@ -436,8 +436,11 @@ export default function ParisSeriesPage({ onAdminClick }) {
                                     <div style={{ fontFamily: "var(--sc-display)", fontSize: "22px", fontWeight: 700, color: "#ffffff" }}>
                                         Paris, France 🇫🇷
                                     </div>
-                                    <div style={{ fontSize: "12px", color: "#94a3b8", marginTop: "4px", letterSpacing: "0.05em" }}>
-                                        48.8566° N, 2.3522° E · Central Paris
+                                    <div style={{ fontSize: "12px", color: "#94a3b8", marginTop: "4px", letterSpacing: "0.03em" }}>
+                                        {PARIS_EVENT.venue}
+                                    </div>
+                                    <div style={{ fontSize: "11px", color: "#7f91b3", marginTop: "2px" }}>
+                                        {PARIS_EVENT.venueAddress}
                                     </div>
                                     <div style={{ marginTop: "10px", display: "inline-flex", alignItems: "center", gap: "6px", padding: "4px 12px", borderRadius: "8px", background: "rgba(96, 165, 250, 0.1)", border: "1px solid rgba(96, 165, 250, 0.25)", fontSize: "11.5px", color: "#60a5fa", fontWeight: 600 }}>
                                         <span>Rooms 1 &amp; 2 · 5-Day Access</span>
@@ -933,45 +936,44 @@ export default function ParisSeriesPage({ onAdminClick }) {
                 </div>
             </section>
 
-            {/* ─── VENUE & HOTEL ARRANGEMENTS IN PROGRESS ───── */}
+            {/* ─── OFFICIAL VENUE & HOTEL ────────────────────── */}
             <section id="hotel" className="sc-section" style={{ background: "rgba(11, 16, 48, 0.35)", borderTop: "1px solid var(--sc-border)" }}>
                 <div className="sc-container">
                     <div className="sc-split sc-reveal">
-                        {/* Media image of Central Paris */}
+                        {/* Media image of Host Hotel & Paris */}
                         <div>
                             <div className="sc-media-frame">
                                 <img
                                     src="/images/site/paris_louvre_museum.jpg"
-                                    alt="Central Paris Historic & Conference Architecture"
+                                    alt="ibis Paris 17 Clichy-Batignolles — Official Paris Series Venue"
                                 />
                                 <div className="sc-media-badge" style={{ borderColor: "rgba(91, 124, 250, 0.35)" }}>
                                     <div style={{ display: "flex", gap: "6px", alignItems: "center", color: "#9bb5ff", marginBottom: "4px" }}>
                                         <Sparkles size={14} />
                                         <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase" }}>
-                                            4-Star European Standard
+                                            Official Host Hotel &amp; Venue
                                         </span>
                                     </div>
                                     <strong style={{ fontSize: "14px", display: "block" }}>
-                                        Venue & Accommodations
+                                        {PARIS_EVENT.hotel.name}
                                     </strong>
                                     <span style={{ fontSize: "12px", color: "#60a5fa", fontWeight: 600 }}>
-                                        Coming Soon
+                                        {PARIS_EVENT.venueAddress}
                                     </span>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Venue Details & Selection Info */}
+                        {/* Venue Details & Address Info */}
                         <div>
-                            <span className="sc-eyebrow" style={{ color: "#7C9BFA" }}>ACCOMMODATION & VENUE STATUS</span>
+                            <span className="sc-eyebrow" style={{ color: "#7C9BFA" }}>OFFICIAL VENUE &amp; ACCOMMODATION</span>
                             <h2 className="sc-section-title sc-display">
-                                Venue & Hotel <span className="sc-blue-text">Arrangements</span>
+                                ibis Paris 17 <span className="sc-blue-text">Clichy-Batignolles</span>
                             </h2>
                             <p style={{ color: "#d2d6ea", fontSize: "16.5px", lineHeight: "1.7" }}>
-                                The host venue and official 4-star hotel accommodations for the <b>Paris Series (March 8 – 12, 2027)</b> are
-                                currently undergoing final selection and contractual review with our French hospitality partners.
-                                Confirmed international keynote speakers will receive guaranteed, fully-hosted luxury accommodations
-                                in prime Central Paris once the official venue contract is announced.
+                                The official conference venue and host hotel for the <b>Paris Series (March 8 – 12, 2027)</b> is
+                                <b> {PARIS_EVENT.hotel.name}</b>, located at <b>{PARIS_EVENT.venueAddress}</b>.
+                                Conference halls, dining spaces, and speaker accommodations are hosted at the property for seamless convenience in the heart of Paris&apos;s 17th arrondissement.
                             </p>
 
                             <ul className="sc-check-list">
@@ -984,10 +986,21 @@ export default function ParisSeriesPage({ onAdminClick }) {
                             </ul>
 
                             <div style={{ marginTop: "26px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                                <a
+                                    href={PARIS_EVENT.mapsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="sc-btn sc-btn-blue"
+                                    style={{ height: "46px", padding: "0 22px", fontSize: "14px" }}
+                                >
+                                    <MapPin size={15} />
+                                    <span>Get Directions on Google Maps</span>
+                                    <ExternalLink size={13} />
+                                </a>
                                 <button
                                     type="button"
                                     onClick={() => setAbstractModalOpen(true)}
-                                    className="sc-btn sc-btn-blue"
+                                    className="sc-btn sc-btn-outline"
                                     style={{ height: "46px", padding: "0 22px", fontSize: "14px" }}
                                 >
                                     <FileText size={15} />
@@ -996,6 +1009,16 @@ export default function ParisSeriesPage({ onAdminClick }) {
                                 </button>
                             </div>
                         </div>
+                    </div>
+
+                    {/* Interactive Google Maps iframe */}
+                    <div className="sc-map sc-reveal" style={{ marginTop: "50px" }}>
+                        <iframe
+                            title="ibis Paris 17 Clichy-Batignolles Google Maps"
+                            src="https://www.google.com/maps?q=ibis+Paris+17+Clichy-Batignolles,+10+Rue+Bernard+Buffet,+75017+Paris,+France&output=embed"
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                        />
                     </div>
                 </div>
             </section>

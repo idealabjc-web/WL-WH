@@ -102,10 +102,12 @@ export default function DubaiSeriesPage({ onAdminClick }) {
         };
     }, []);
 
-    // Load conference gallery media from Supabase with fallback
-    const loadConferenceGallery = () => {
+    // Load conference gallery media from Supabase only when user scrolls near #conference-gallery
+    const galleryLoadedRef = useRef(false);
+    const loadConferenceGallery = (forceRefresh = false) => {
+        galleryLoadedRef.current = true;
         setLoadingGallery(true);
-        return fetchGalleryItems("dubai")
+        return fetchGalleryItems("dubai", { forceRefresh })
             .then((res) => {
                 if (res.success && res.data && res.data.length > 0) {
                     setGalleryItems(res.data);
@@ -141,10 +143,30 @@ export default function DubaiSeriesPage({ onAdminClick }) {
     };
 
     useEffect(() => {
-        loadConferenceGallery();
-        if (!window.location.hash) {
+        const hash = window.location.hash;
+        if (!hash) {
             window.scrollTo({ top: 0, left: 0, behavior: "instant" });
         }
+        if (hash === "#conference-gallery" || hash === "#gallery") {
+            loadConferenceGallery();
+            return;
+        }
+        const sectionEl = document.getElementById("conference-gallery");
+        if (!sectionEl || typeof IntersectionObserver === "undefined") {
+            loadConferenceGallery();
+            return;
+        }
+        const obs = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((e) => e.isIntersecting) && !galleryLoadedRef.current) {
+                    loadConferenceGallery();
+                    obs.disconnect();
+                }
+            },
+            { rootMargin: "300px 0px" }
+        );
+        obs.observe(sectionEl);
+        return () => obs.disconnect();
     }, []);
 
     // Smooth scroll to anchor section if hash present in URL (e.g. #speakers)
@@ -835,7 +857,7 @@ export default function DubaiSeriesPage({ onAdminClick }) {
                         galleryItems={galleryItems}
                         speakers={speakers}
                         loading={loadingGallery}
-                        onRefresh={loadConferenceGallery}
+                        onRefresh={() => loadConferenceGallery(true)}
                     />
                 </div>
             </section>

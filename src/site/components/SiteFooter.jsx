@@ -98,7 +98,7 @@ export default function SiteFooter({ onAdminClick }) {
                         © {new Date().getFullYear()} Speaker Chapters Inc. All rights reserved.
                     </div>
                     <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-                        <span>Dubai · Paris · Toronto · Tokyo · London · Singapore</span>
+                        <span>Dubai · Paris · New York · Miami · Toronto · Tokyo · London · Singapore</span>
                         <button
                             type="button"
                             onClick={scrollToTop}

@@ -14,16 +14,29 @@ export function slugify(text = "") {
 
 export const speakerSlug = (speaker) => slugify(speaker?.name || speaker?.id || "speaker");
 
+const PUBLIC_SPEAKERS_CACHE_TTL_MS = 5 * 60 * 1000;
+const publicSpeakersCache = new Map();
+
 // Public listing — only the fields needed for the speaker wall (no contact details/tokens).
-export async function fetchPublicSpeakers(eventSlug = "dubai") {
+export async function fetchPublicSpeakers(eventSlug = "dubai", { forceRefresh = false } = {}) {
     if (!supabase) return [];
+
+    const cacheKey = String(eventSlug || "dubai").toLowerCase();
+    if (!forceRefresh) {
+        const cached = publicSpeakersCache.get(cacheKey);
+        if (cached && Date.now() - cached.ts < PUBLIC_SPEAKERS_CACHE_TTL_MS) {
+            return cached.data;
+        }
+    }
 
     if (eventSlug === "all") {
         const [dubaiList, parisList] = await Promise.all([
-            fetchPublicSpeakers("dubai"),
-            fetchPublicSpeakers("paris")
+            fetchPublicSpeakers("dubai", { forceRefresh }),
+            fetchPublicSpeakers("paris", { forceRefresh })
         ]);
-        return [...dubaiList, ...parisList];
+        const combined = [...dubaiList, ...parisList];
+        publicSpeakersCache.set(cacheKey, { ts: Date.now(), data: combined });
+        return combined;
     }
 
     const isParis = String(eventSlug || "").toLowerCase().includes("paris");
@@ -56,7 +69,7 @@ export async function fetchPublicSpeakers(eventSlug = "dubai") {
         throw error;
     }
 
-    return (data || []).map((r) => {
+    const result = (data || []).map((r) => {
         const rawSess = r[tables.sessions] || r.sessions || r.paris_sessions;
         const sess = Array.isArray(rawSess) ? rawSess[0] : rawSess;
         return {
@@ -70,6 +83,8 @@ export async function fetchPublicSpeakers(eventSlug = "dubai") {
             slug: slugify(r.name),
         };
     });
+    publicSpeakersCache.set(cacheKey, { ts: Date.now(), data: result });
+    return result;
 }
 
 // Speaker login: identifier = email OR Speaker ID; password = access code (portal token) or set password.

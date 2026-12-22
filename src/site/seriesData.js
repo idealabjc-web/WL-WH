@@ -37,6 +37,28 @@ export const SERIES = [
         accent: "#5B7CFA",
     },
     {
+        slug: "newyork-series",
+        city: "New York",
+        country: "USA",
+        flag: "🇺🇸",
+        status: "upcoming",
+        badgeLabel: "March 2027",
+        dates: "March 8 – 9, 2027",
+        cover: "/images/site/newyork_series_cover.jpg",
+        accent: "#0EA5E9",
+    },
+    {
+        slug: "miami-series",
+        city: "Miami",
+        country: "Florida, USA",
+        flag: "🇺🇸",
+        status: "upcoming",
+        badgeLabel: "Sept 2027",
+        dates: "September 8 – 10, 2027",
+        cover: "/images/site/miami_series_cover.jpg",
+        accent: "#06B6D4",
+    },
+    {
         slug: "canada-series",
         city: "Toronto",
         country: "Canada",
@@ -162,9 +184,9 @@ export const PARIS_EVENT = {
     title: "Speaker Chapters · Paris Series",
     headline: "Where European heritage meets global leadership & healthcare innovation.",
     dates: "March 8 – 12, 2027",
-    venue: "Coming Soon",
-    venueAddress: "Central Paris, France (Coming Soon)",
-    mapsUrl: "https://www.google.com/maps/search/Paris+France",
+    venue: "ibis Paris 17 Clichy-Batignolles",
+    venueAddress: "10 Rue Bernard Buffet, 75017 Paris, France",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=ibis+Paris+17+Clichy-Batignolles,+10+Rue+Bernard+Buffet,+75017+Paris,+France",
     about: [
         "The Paris Series (March 8 – 12, 2027) is an upcoming European summit convening clinicians, researchers, hospital executives, policy makers, and emerging healthcare innovators in the City of Light.",
         "Across five transformative days of keynote addresses, interactive debate sessions, executive roundtables, and Seine River networking, speakers explore the forefront of medicine, clinical leadership, artificial intelligence in patient care, and international health policy.",
@@ -214,7 +236,7 @@ export const PARIS_EVENT = {
         },
     ],
     provided: [
-        { icon: "Hotel", title: "Luxury Parisian Hotel Stay", text: "Complimentary 4-star European accommodations in Central Paris for confirmed speakers (Announcement Coming Soon)." },
+        { icon: "Hotel", title: "Official Parisian Hotel Stay", text: "Hosted accommodations at ibis Paris 17 Clichy-Batignolles (10 Rue Bernard Buffet, 75017 Paris, France) for confirmed speakers." },
         { icon: "Utensils", title: "Gourmet French Hospitality", text: "Daily Parisian buffet breakfasts, chef-curated luncheon banquets, and artisan coffee lounges." },
         { icon: "Plane", title: "Paris Airport & Transit Concierge", text: "Dedicated transit guidance from CDG & Orly airports and central Paris high-speed metro access." },
         { icon: "Award", title: "Accredited CPD/CME Certification", text: "Officially verified European CME/CPD credit certification for academic and professional standing." },
@@ -224,14 +246,15 @@ export const PARIS_EVENT = {
         { icon: "Compass", title: "Seine River Cultural Gala", text: "Private evening excursion along the River Seine admiring the Eiffel Tower, Louvre, and Notre-Dame." },
     ],
     hotel: {
-        name: "Coming Soon (Under Final Selection)",
-        stars: 4,
+        name: "ibis Paris 17 Clichy-Batignolles",
+        address: "10 Rue Bernard Buffet, 75017 Paris, France",
+        stars: 3,
         image: "/images/site/hotel_room_stay.jpg",
         highlights: [
-            "Prime Central Paris location with seamless Metro and RER airport connectivity",
-            "State-of-the-art European congress auditoriums and debate halls",
-            "Complimentary luxury room stay for confirmed keynote speakers",
-            "Official hotel venue announcement will be released to registered delegates",
+            "Located at 10 Rue Bernard Buffet, 75017 Paris, France in the Clichy-Batignolles district",
+            "Seamless Metro (Lines 13 & 14) and RER C connectivity across Paris and airport transit routes",
+            "Dedicated European conference spaces and modern auditorium setups for Rooms 1 & 2",
+            "Integrated hotel rooms, dining lounges, and summit halls under one roof for speaker convenience",
         ],
     },
     gallery: [
@@ -413,6 +436,174 @@ export const JAPAN_EVENT = {
         { src: "/images/site/japan_hero_kyoto_torii.jpg", title: "Kyoto Crimson Torii Shrine & Pagoda Twilight" },
         { src: "/images/site/japan_tokyo_twilight.svg", title: "Tokyo Night Horizon & Sumida River" },
         { src: "/images/site/hotel_room_stay.jpg", title: "Marunouchi Executive Suites & Quiet Study Rooms" },
+    ],
+};
+
+// ─── New York Series details ─────────────────────────────────
+export const NEWYORK_EVENT = {
+    title: "Speaker Chapters · New York Series",
+    headline: "Where global visionaries, clinical pioneers & Wall Street biotech leaders unite in Manhattan.",
+    dates: "March 8 – 9, 2027",
+    venue: "Midtown Manhattan Conference Center",
+    venueAddress: "Midtown Manhattan, New York, NY, USA",
+    mapsUrl: "https://www.google.com/maps/search/Midtown+Manhattan+New+York+NY",
+    about: [
+        "The New York Series (March 8 – 9, 2027) is a two-day flagship East Coast summit convening clinical leaders, academic investigators, biotech founders, and healthcare policymakers in the heart of Midtown Manhattan.",
+        "Across two high-impact days of keynote addresses, executive roundtables, and New York skyline networking receptions, speakers shape the next chapter of medicine, AI diagnostics, and global health innovation.",
+    ],
+    stats: [
+        { value: 2, suffix: "", label: "Days in Manhattan" },
+        { value: 120, suffix: "+", label: "Global Keynote Speakers" },
+        { value: 35, suffix: "+", label: "Countries Represented" },
+        { value: 8, suffix: "", label: "Partner Networks" },
+    ],
+    tracks: [
+        {
+            id: "biotech-vc",
+            title: "Biotech Ventures, Translational R&D & Capital Markets",
+            desc: "Accelerating clinical breakthroughs from New York academic medical centers to global patient impact.",
+            tag: "Biotech & VC",
+        },
+        {
+            id: "clinical-ai",
+            title: "AI in Clinical Diagnostics, Radiology & Precision Care",
+            desc: "Foundation models in healthcare, automated pathology, and responsible FDA-cleared clinical AI.",
+            tag: "Clinical AI",
+        },
+        {
+            id: "policy-equity",
+            title: "Global Health Policy, Ethics & Urban Health Equity",
+            desc: "Cross-border public health diplomacy, value-based care models, and equitable access frameworks.",
+            tag: "Health Policy",
+        },
+        {
+            id: "oncology",
+            title: "Precision Oncology, Genomics & Cell Therapeutics",
+            desc: "Next-generation immunotherapies, liquid biopsy biomarkers, and targeted molecular oncology.",
+            tag: "Oncology",
+        },
+        {
+            id: "robotics",
+            title: "Surgical Robotics & Minimally Invasive Innovation",
+            desc: "Autonomous assistance, intraoperative 3D navigation, and next-gen interventional devices.",
+            tag: "Surgical Tech",
+        },
+        {
+            id: "digital-health",
+            title: "Digital Health, Telemedicine & Hospital Leadership",
+            desc: "Executive hospital transformation, remote patient telemetry, and resilient healthcare systems.",
+            tag: "Digital Health",
+        },
+    ],
+    provided: [
+        { icon: "Hotel", title: "Midtown Manhattan Stay", text: "Hosted executive hotel accommodations in central Manhattan close to the summit venue." },
+        { icon: "Utensils", title: "New York Culinary Hospitality", text: "Daily executive breakfasts, chef-curated luncheons, and artisan espresso networking lounges." },
+        { icon: "Plane", title: "JFK / EWR / LGA Transit Guide", text: "Dedicated airport transfer guidance from JFK, Newark, and LaGuardia straight into Midtown." },
+        { icon: "Award", title: "ACCME / CPD Certification", text: "Verifiable digital certificate of participation and continuing education credentials for speakers." },
+        { icon: "BadgeCheck", title: "Executive Speaker Credential Kit", text: "Personalized Manhattan summit ID badge, printed program folio, and chapter membership pass." },
+        { icon: "Camera", title: "4K Stage & Media Coverage", text: "Multi-camera keynote recording, professional speaker portraits, and international press syndicate." },
+        { icon: "Users", title: "Executive & Investor Lounges", text: "Curated networking connecting speakers with US hospital directors, deans, and biotech leaders." },
+        { icon: "Compass", title: "Manhattan Skyline Gala", text: "Optional twilight Hudson River & iconic New York landmarks cultural experience." },
+    ],
+    hotel: {
+        name: "Midtown Manhattan Official Summit Hotel",
+        stars: 4,
+        image: "/images/site/newyork_series_cover.jpg",
+        highlights: [
+            "Prime Midtown Manhattan location with immediate access to Grand Central & Penn Station",
+            "Conference plenary halls and executive breakout rooms inside the same venue complex",
+            "Complimentary breakfast and speaker hospitality lounge throughout March 8 – 9, 2027",
+            "Steps from iconic New York landmarks, museums, and dining districts",
+        ],
+    },
+    gallery: [
+        { src: "/images/site/newyork_series_cover.jpg", title: "Manhattan Twilight Skyline & Empire State View" },
+        { src: "/images/site/newyork_hero_statue_liberty.jpg", title: "Statue of Liberty & Lower Manhattan Harbor" },
+        { src: "/images/site/hotel_room_stay.jpg", title: "Midtown Executive Speaker Suites & Lounges" },
+    ],
+};
+
+// ─── Miami / Florida Series details ──────────────────────────
+export const MIAMI_EVENT = {
+    title: "Speaker Chapters · Miami Series",
+    headline: "Where the Americas meet the Atlantic for three days of clinical innovation & coastal leadership.",
+    dates: "September 8 – 10, 2027",
+    venue: "Miami Beach Convention & Waterfront Center",
+    venueAddress: "Miami Beach, Miami, Florida, USA",
+    mapsUrl: "https://www.google.com/maps/search/Miami+Beach+Convention+Center+Florida",
+    about: [
+        "The Miami / Florida Series (September 8 – 10, 2027) brings together international speakers, healthcare executives, longevity researchers, and Pan-American innovators on the vibrant shores of Miami Beach.",
+        "Across three dynamic days of keynote plenaries, interactive panels, and Biscayne Bay sunset networking, delegates forge cross-border collaborations spanning North America, Latin America, Europe, and beyond.",
+    ],
+    stats: [
+        { value: 3, suffix: "", label: "Days in Miami" },
+        { value: 140, suffix: "+", label: "International Speakers" },
+        { value: 40, suffix: "+", label: "Countries Represented" },
+        { value: 8, suffix: "", label: "Global Partner Networks" },
+    ],
+    tracks: [
+        {
+            id: "americas-leadership",
+            title: "Pan-American Clinical Leadership & Health Systems",
+            desc: "Cross-border hospital excellence, international patient care, and executive medical governance.",
+            tag: "Leadership",
+        },
+        {
+            id: "longevity",
+            title: "Longevity Science, Regenerative & Preventive Medicine",
+            desc: "Cellular healthspan therapeutics, stem cell medicine, and precision preventive diagnostics.",
+            tag: "Longevity",
+        },
+        {
+            id: "cardio-metabolic",
+            title: "Cardiovascular, Metabolic & Interventional Advances",
+            desc: "Structural heart breakthroughs, metabolic therapeutics, and population-scale prevention.",
+            tag: "Cardiology",
+        },
+        {
+            id: "ai-medtech",
+            title: "AI Diagnostics, Wearables & Next-Gen MedTech",
+            desc: "Real-time clinical decision support, connected biosensors, and digital therapeutics.",
+            tag: "AI & MedTech",
+        },
+        {
+            id: "global-resilience",
+            title: "Global Health, Climate Resilience & Tropical Medicine",
+            desc: "Health system preparedness, infectious disease surveillance, and sustainable care delivery.",
+            tag: "Global Health",
+        },
+        {
+            id: "biotech-ventures",
+            title: "Cross-Border Biotech & Digital Health Entrepreneurship",
+            desc: "Miami's fast-growing life sciences corridor bridging US, Latin American, and European founders.",
+            tag: "Ventures",
+        },
+    ],
+    provided: [
+        { icon: "Hotel", title: "Miami Beach Waterfront Stay", text: "Hosted coastal accommodations in Miami Beach minutes from the convention halls and oceanfront." },
+        { icon: "Utensils", title: "Coastal Culinary Hospitality", text: "Tropical sunrise breakfasts, chef-crafted luncheons, and Biscayne refreshment lounges across all 3 days." },
+        { icon: "Plane", title: "MIA Airport Express Access", text: "Seamless 20-minute transfer guidance from Miami International Airport (MIA) to Miami Beach." },
+        { icon: "Award", title: "Verified CME / Speaker Award", text: "Cryptographically verifiable certificate of participation and recognition awards for keynote faculty." },
+        { icon: "BadgeCheck", title: "Miami Executive Speaker Kit", text: "Personalized speaker badge, summit proceedings dossier, and official chapter welcome kit." },
+        { icon: "Camera", title: "Full Stage Cinema & Press", text: "Multi-camera 4K keynote recording, sunlit executive portraits, and global media distribution." },
+        { icon: "Users", title: "Pan-American VIP Roundtables", text: "Curated bilateral networking with hospital chiefs, researchers, and health-tech investors." },
+        { icon: "Compass", title: "Biscayne Bay Sunset Cruise", text: "Optional twilight waterfront reception and Art Deco coastal cultural tour in Miami Beach." },
+    ],
+    hotel: {
+        name: "Miami Beach Waterfront Official Summit Hotel",
+        stars: 4,
+        image: "/images/site/miami_series_cover.jpg",
+        highlights: [
+            "Prime Miami Beach location steps from Ocean Drive, Art Deco District & Atlantic shoreline",
+            "Modern sunlit auditoriums and Biscayne plenary halls for all three summit days",
+            "Complimentary breakfast and speaker hospitality concierge from September 8 – 10, 2027",
+            "Easy 20-minute direct access from Miami International Airport (MIA)",
+        ],
+    },
+    gallery: [
+        { src: "/images/site/miami_series_cover.jpg", title: "Miami Skyline & Biscayne Bay Golden Twilight" },
+        { src: "/images/site/miami_hero_art_deco.jpg", title: "Miami Beach Art Deco Promenade at Dusk" },
+        { src: "/images/site/hotel_room_stay.jpg", title: "Miami Beach Executive Speaker Suites" },
     ],
 };
 

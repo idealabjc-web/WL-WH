@@ -58,10 +58,10 @@ export const EVENTS = {
         dates: "March 8 – 12, 2027",
         days: ["March 8", "March 9", "March 10", "March 11", "March 12"],
         targetDateIso: "2027-03-08T09:00:00+01:00",
-        venue: "Coming Soon",
-        venueShort: "Coming Soon",
-        venueAddress: "Central Paris, France (Coming Soon)",
-        mapsUrl: "https://www.google.com/maps/search/Paris+France",
+        venue: "ibis Paris 17 Clichy-Batignolles",
+        venueShort: "ibis Paris 17 Clichy-Batignolles",
+        venueAddress: "10 Rue Bernard Buffet, 75017 Paris, France",
+        mapsUrl: "https://www.google.com/maps/search/?api=1&query=ibis+Paris+17+Clichy-Batignolles,+10+Rue+Bernard+Buffet,+75017+Paris,+France",
         accent: "#2563EB",
         accentRgb: "37, 99, 235",
         badgeAccent: "#3B82F6",
@@ -168,6 +168,88 @@ export const EVENTS = {
             attendance: "japan_attendance",
         },
     },
+    newyork: {
+        slug: "newyork",
+        seriesSlug: "newyork-series",
+        code: "NY",
+        name: "New York Series 2027",
+        shortName: "New York",
+        fullName: "WL-WH New York Series 2027",
+        city: "New York",
+        country: "United States",
+        flag: "🇺🇸",
+        dates: "March 8 – 9, 2027",
+        days: ["March 8", "March 9"],
+        targetDateIso: "2027-03-08T09:00:00-05:00",
+        venue: "Midtown Manhattan Conference Center",
+        venueShort: "Midtown Manhattan",
+        venueAddress: "Midtown Manhattan, New York, NY, USA",
+        mapsUrl: "https://www.google.com/maps/search/Midtown+Manhattan+New+York+NY",
+        accent: "#0EA5E9",
+        accentRgb: "14, 165, 233",
+        badgeAccent: "#38BDF8",
+        badgeGradient: "from-sky-500 to-blue-700",
+        badgeTag: "NEW YORK · US EAST COAST SUMMIT",
+        rooms: ["Room 1", "Room 2", "Manhattan Plenary Hall"],
+        defaultPassword: "newyork2027",
+        publicPath: "/newyork-series",
+        adminPath: "/admin/newyork",
+        tracks: [
+            "Wall Street HealthTech & Biotech Venture Innovation",
+            "AI in Clinical Diagnostics & Precision Care",
+            "Global Health Policy & UN-Aligned Equity",
+            "Oncology, Genomics & Translational Medicine",
+            "Surgical Robotics & Interventional Systems",
+            "Digital Health, Telemedicine & Hospital Leadership",
+        ],
+        tables: {
+            speakers: "newyork_speakers",
+            sessions: "newyork_sessions",
+            accommodations: "accommodations",
+            attendance: "newyork_attendance",
+        },
+    },
+    miami: {
+        slug: "miami",
+        seriesSlug: "miami-series",
+        code: "MI",
+        name: "Miami Series 2027",
+        shortName: "Miami",
+        fullName: "WL-WH Miami Series 2027",
+        city: "Miami",
+        country: "Florida, USA",
+        flag: "🇺🇸",
+        dates: "September 8 – 10, 2027",
+        days: ["September 8", "September 9", "September 10"],
+        targetDateIso: "2027-09-08T09:00:00-04:00",
+        venue: "Miami Beach Convention & Waterfront Center",
+        venueShort: "Miami Beach Center",
+        venueAddress: "Miami Beach, Miami, Florida, USA",
+        mapsUrl: "https://www.google.com/maps/search/Miami+Beach+Convention+Center+Florida",
+        accent: "#06B6D4",
+        accentRgb: "6, 182, 212",
+        badgeAccent: "#22D3EE",
+        badgeGradient: "from-cyan-500 to-teal-600",
+        badgeTag: "MIAMI · FLORIDA AMERICAS SUMMIT",
+        rooms: ["Room 1", "Room 2", "Biscayne Plenary Hall"],
+        defaultPassword: "miami2027",
+        publicPath: "/miami-series",
+        adminPath: "/admin/miami",
+        tracks: [
+            "Pan-American Clinical Leadership & Health Systems",
+            "Longevity, Regenerative & Aesthetic Medicine",
+            "Cardiovascular, Metabolic & Preventive Care",
+            "AI Diagnostics & Next-Gen Medical Devices",
+            "Tropical Medicine, Global Health & Resilience",
+            "Digital Health Ventures & Cross-Border Biotech",
+        ],
+        tables: {
+            speakers: "miami_speakers",
+            sessions: "miami_sessions",
+            accommodations: "accommodations",
+            attendance: "miami_attendance",
+        },
+    },
 };
 
 export const DEFAULT_EVENT_SLUG = "dubai";
@@ -179,6 +261,8 @@ export function normalizeEventSlug(slug) {
     if (cleaned === "paris" || raw.includes("paris")) return "paris";
     if (cleaned === "canada" || raw.includes("canada") || raw.includes("toronto")) return "canada";
     if (cleaned === "japan" || raw.includes("japan") || raw.includes("tokyo")) return "japan";
+    if (cleaned === "newyork" || raw.includes("newyork") || raw.includes("new-york") || raw.includes("new york") || raw.includes("manhattan")) return "newyork";
+    if (cleaned === "miami" || raw.includes("miami") || raw.includes("florida")) return "miami";
     if (cleaned === "dubai" || raw.includes("dubai") || raw === "default" || raw === "wl-wh") return "dubai";
     if (EVENTS[cleaned]) return cleaned;
     return null;
@@ -211,6 +295,8 @@ export function resolveEventFolder(slug = null) {
         if (path.includes("paris")) return "paris";
         if (path.includes("canada")) return "canada";
         if (path.includes("japan")) return "japan";
+        if (path.includes("newyork") || path.includes("new-york")) return "newyork";
+        if (path.includes("miami") || path.includes("florida")) return "miami";
         try {
             const stored =
                 localStorage.getItem("portal_active_event") ||

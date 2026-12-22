@@ -62,7 +62,7 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
         ? "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d720.915840596978!2d55.360557209372416!3d25.242778564800638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5cf8c26f4ab3%3A0x285ae6aa75f7e0d2!2sHoliday%20Inn%20Express%20Dubai%20Airport%20by%20IHG!5e0!3m2!1sen!2sin!4v1790060837841!5m2!1sen!2sin"
         : `https://www.google.com/maps?q=${encodeURIComponent(
             eventConfig?.venue && eventConfig.venue !== "Coming Soon"
-                ? `${eventConfig.venue}, ${eventConfig.city}, ${eventConfig.country}`
+                ? `${eventConfig.venue}, ${eventConfig.venueAddress || `${eventConfig.city}, ${eventConfig.country}`}`
                 : eventCityCountry
           )}&output=embed`;
     const [tab, setTab] = useState(getInitialTab);
@@ -713,6 +713,8 @@ export default function SpeakerPortalPage({ speaker, onLogout, currentEvent }) {
                                             <span className="leading-snug">
                                                 {isDubaiEvent ? (
                                                     <><b className="text-white font-semibold">Note:</b> Complimentary shuttle service will be available from Dubai International Airport to the hotel.</>
+                                                ) : eventConfig?.venue && eventConfig.venue !== "Coming Soon" ? (
+                                                    <><b className="text-white font-semibold">Venue:</b> {eventConfig.venue} ({eventConfig.venueAddress}). Airport &amp; local transit guidance will be shared with confirmed speakers ahead of arrival.</>
                                                 ) : (
                                                     <><b className="text-white font-semibold">Note:</b> Official venue address and airport transfer details for {eventConfig?.city || "Paris"} will be shared with confirmed speakers ahead of arrival.</>
                                                 )}

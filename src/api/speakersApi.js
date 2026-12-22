@@ -456,7 +456,7 @@ export async function generateAndStoreQrBadge(id, eventSlug = null) {
         const blob = await res.blob();
         const { error: uploadError } = await supabase.storage
             .from("qr-badges")
-            .upload(path, blob, { contentType: "image/png", upsert: true });
+            .upload(path, blob, { contentType: "image/png", cacheControl: "31536000", upsert: true });
         if (uploadError) throw uploadError;
         const { data } = supabase.storage.from("qr-badges").getPublicUrl(path);
         return { dataUrl, publicUrl: data?.publicUrl || null };
@@ -473,7 +473,7 @@ export async function uploadSpeakerPhoto(id, file, eventSlug = null) {
         const path = `${folder}/${id}.${ext}`;
         const { error: uploadError } = await supabase.storage
             .from("speaker-photos")
-            .upload(path, file, { contentType: file.type || "image/jpeg", upsert: true });
+            .upload(path, file, { contentType: file.type || "image/jpeg", cacheControl: "31536000", upsert: true });
         if (uploadError) throw uploadError;
         const { data } = supabase.storage.from("speaker-photos").getPublicUrl(path);
         return data?.publicUrl ? `${data.publicUrl}?t=${Date.now()}` : null;

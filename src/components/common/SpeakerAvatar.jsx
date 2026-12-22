@@ -6,6 +6,8 @@ export default function SpeakerAvatar({ src, size = 40, className = "" }) {
         <img
             src={src}
             alt="Speaker"
+            loading="lazy"
+            decoding="async"
             className={`rounded-full object-cover border-2 border-slate-200 ${className}`}
             style={{ width: size, height: size }}
         />

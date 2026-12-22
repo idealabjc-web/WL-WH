@@ -259,15 +259,13 @@ export default function SpeakerGalleryPage({ eventSlug = "dubai", eventName = "D
                     <div className="relative w-full aspect-video flex items-center justify-center bg-[#050A1F]">
                       <video
                         src={item.url}
-                        autoPlay
                         muted
-                        loop
                         playsInline
-                        preload="auto"
+                        preload="none"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-bold flex items-center gap-1">
-                        <Film className="w-2.5 h-2.5 text-[#8B9BFF]" /> Video
+                        <Film className="w-2.5 h-2.5 text-[#8B9BFF]" /> Video (Click to Play)
                       </span>
                     </div>
                   ) : (
